@@ -66,8 +66,8 @@ export function renderBar(m, { interactive = true, reduced = false } = {}) {
   const actions = codeChip(m, interactive) + countdown(m, interactive) + cta(m, 'inline-flex items-center rounded-full px-4 py-1.5 text-sm');
   return `<div part="bar" role="region" aria-label="${esc(m.labels.region)}: ${esc(m.title)}" class="@container relative isolate overflow-hidden bg-(--sb-bg) text-(--sb-fg)" style="${vars(m.colors)}">${fx}<div class="mx-auto flex min-h-14 max-w-[var(--sale-bar-max-width,80rem)] items-stretch gap-x-3 pr-1.5 pl-3 @3xl:gap-x-5 @3xl:pl-2">${
     art(a.left, 'hidden shrink-0 self-end @3xl:block', reduced)
-  }${art(a.icon, 'size-9 shrink-0 self-center @3xl:hidden', reduced)}<div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2 py-2.5"><p class="m-0 min-w-0 flex-[1_1_14rem] text-[0.9375rem] leading-snug text-pretty"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}${
-    m.text ? `<span class="block text-[0.8125rem] text-(--sb-muted) @2xl:inline @2xl:text-[length:inherit]"><span class="@max-2xl:hidden"> </span>${esc(m.text)}</span>` : ''
+  }${art(a.icon, 'size-9 shrink-0 self-center @3xl:hidden', reduced)}<div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2 py-2.5"><p class="m-0 flex min-w-0 flex-[1_1_14rem] flex-wrap items-baseline gap-x-[0.3em] text-[0.9375rem] leading-snug text-pretty"><span><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
+    m.text ? ` <span class="basis-full text-[0.8125rem] text-(--sb-muted) @2xl:basis-auto @2xl:text-[length:inherit]">${esc(m.text)}</span>` : ''
   }</p>${actions ? `<div class="flex flex-wrap items-center gap-x-4 gap-y-2">${actions}</div>` : ''}</div>${
     art(a.right, 'hidden shrink-0 self-start @5xl:block', reduced)
   }${
@@ -118,9 +118,9 @@ export function renderStrip(m, { interactive = true } = {}) {
   const timer = m.showCountdown && interactive
     ? ` <span class="whitespace-nowrap text-(--sb-muted)">${esc(m.countdownLabel)} <span data-countdown class="font-semibold text-(--sb-fg) tabular-nums">${esc(m.remainingText)}</span></span>`
     : '';
-  return `<div ${region(m, 'strip', 'relative bg-(--sb-bg) text-(--sb-fg)')}><p class="m-0 mx-auto max-w-[var(--sale-bar-max-width,80rem)] px-10 py-2 text-center text-[0.8125rem] leading-snug text-pretty"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}${
+  return `<div ${region(m, 'strip', 'relative bg-(--sb-bg) text-(--sb-fg)')}><p class="m-0 mx-auto flex max-w-[var(--sale-bar-max-width,80rem)] flex-wrap items-baseline justify-center gap-x-[0.3em] px-10 py-2 text-center text-[0.8125rem] leading-snug text-pretty"><span><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
     m.text ? ` <span class="text-(--sb-muted)">${esc(m.text)}</span>` : ''
-  }${code}${timer}${link}</p>${close ? closeBtn(m, 'absolute top-1/2 right-1.5 size-7 -translate-y-1/2 text-current/70 hover:bg-current/10 hover:text-current') : ''}</div>`;
+  }${code || timer || link ? ` <span>${code}${timer}${link}</span>` : ''}</p>${close ? closeBtn(m, 'absolute top-1/2 right-1.5 size-7 -translate-y-1/2 text-current/70 hover:bg-current/10 hover:text-current') : ''}</div>`;
 }
 
 // Běžící text: zpráva se opakuje a pomalu jede zprava doleva. Najetím myší se zastaví.

@@ -36,7 +36,7 @@ One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day an
 Add the script once and place the bar where it should appear, usually right after `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.1/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/sale"></sale-bar>
 ```
@@ -52,7 +52,7 @@ Only one event, with your own offer:
 As an ES module:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.1/dist/sale-bar.esm.js';
 ```
 
 Try every option in the [configurator on the demo page](https://thominho.github.io/sale-bar/#configure).

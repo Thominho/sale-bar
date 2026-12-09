@@ -36,7 +36,7 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 Jednou přidejte skript a lištu vložte tam, kde se má zobrazit, obvykle hned za `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.1/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/akce"></sale-bar>
 ```
@@ -52,7 +52,7 @@ Jen jedna akce s vlastní nabídkou:
 Jako ES modul:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.1/dist/sale-bar.esm.js';
 ```
 
 Všechny možnosti si vyzkoušíte v [konfigurátoru na demo stránce](https://thominho.github.io/sale-bar/#configure).

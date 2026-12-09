@@ -1,17 +1,21 @@
 <div align="center">
 
-<img src="assets/showcase-cs.png" alt="Akční lišty pro Black Friday, Vánoce, Velikonoce, Valentýn, Halloween a letní výprodej" width="100%">
+<a href="https://github.com/Thominho/sale-bar/blob/main/README.md"><img alt="English" src="https://img.shields.io/badge/English-e2e4df?style=for-the-badge"></a>
+<a href="https://github.com/Thominho/sale-bar/blob/main/README.cs.md"><img alt="Čeština" src="https://img.shields.io/badge/%C4%8Ce%C5%A1tina-1c2024?style=for-the-badge"></a>
+
+<img src="https://raw.githubusercontent.com/Thominho/sale-bar/main/assets/showcase-cs.png" alt="Akční lišty pro Black Friday, Vánoce, Velikonoce, Valentýn, Halloween a letní výprodej" width="100%">
 
 # sale-bar
 
 **Sezónní akční lišty pro jakýkoli web.**<br>
 Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den matek a dalších 24 akcí, vždy ve správné dny a s vlastními SVG obrázky.
 
-[**Živé demo**](https://thominho.github.io/sale-bar/) &nbsp;|&nbsp; [Instalace](#rychlý-start) &nbsp;|&nbsp; [Všechny akce](#akce) &nbsp;|&nbsp; [English](README.md)
+[**Živé demo**](https://thominho.github.io/sale-bar/) &nbsp;|&nbsp; [Instalace](#rychlý-start) &nbsp;|&nbsp; [Všechny akce](#akce)
 
-[![Licence MIT](https://img.shields.io/github/license/Thominho/sale-bar?color=1c2024)](LICENSE)
-[![Velikost](https://img.shields.io/github/size/Thominho/sale-bar/dist/sale-bar.js?label=sale-bar.js&color=1c2024)](dist/sale-bar.js)
-[![Bez závislostí](https://img.shields.io/badge/z%C3%A1vislosti-%C5%BE%C3%A1dn%C3%A9-1c2024)](package.json)
+[![Licence MIT](https://img.shields.io/github/license/Thominho/sale-bar?color=1c2024)](https://github.com/Thominho/sale-bar/blob/main/LICENSE)
+[![Velikost](https://img.shields.io/github/size/Thominho/sale-bar/dist/sale-bar.js?label=sale-bar.js&color=1c2024)](https://github.com/Thominho/sale-bar/blob/main/dist/sale-bar.js)
+[![Bez závislostí](https://img.shields.io/badge/z%C3%A1vislosti-%C5%BE%C3%A1dn%C3%A9-1c2024)](https://github.com/Thominho/sale-bar/blob/main/package.json)
+[![npm](https://img.shields.io/npm/v/sale-bar?color=1c2024)](https://www.npmjs.com/package/sale-bar)
 [![jsDelivr](https://data.jsdelivr.com/v1/package/gh/Thominho/sale-bar/badge)](https://www.jsdelivr.com/package/gh/Thominho/sale-bar)
 [![Hvězdy na GitHubu](https://img.shields.io/github/stars/Thominho/sale-bar?color=1c2024)](https://github.com/Thominho/sale-bar/stargazers)
 
@@ -32,7 +36,7 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 Jednou přidejte skript a lištu vložte tam, kde se má zobrazit, obvykle hned za `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.0/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/akce"></sale-bar>
 ```
@@ -45,10 +49,21 @@ Jen jedna akce s vlastní nabídkou:
 <sale-bar event="black-friday" discount="50" code="BF50" href="/akce"></sale-bar>
 ```
 
-Jako ES modul:
+### npm
+
+```bash
+npm install sale-bar
+```
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.0/dist/sale-bar.esm.js';
+import 'sale-bar';               // zaregistruje <sale-bar>
+import SaleBar from 'sale-bar';  // JavaScript API, včetně typů pro TypeScript
+```
+
+Nebo jako ES modul rovnou z CDN:
+
+```js
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.esm.js';
 ```
 
 Všechny možnosti si vyzkoušíte v [konfigurátoru na demo stránce](https://thominho.github.io/sale-bar/#configure).
@@ -202,7 +217,7 @@ npm run dev      # sestavení při každé změně
 python3 -m http.server 8141 --directory docs   # demo na http://localhost:8141
 ```
 
-Obrázky ke každé akci jsou malé JavaScriptové soubory v [`src/art/`](src/art). Kresbu zkontrolujete i bez prohlížeče:
+Obrázky ke každé akci jsou malé JavaScriptové soubory v [`src/art/`](https://github.com/Thominho/sale-bar/tree/main/src/art). Kresbu zkontrolujete i bez prohlížeče:
 
 ```bash
 node scripts/preview-art.mjs --out build/art.png vanoce black-friday
@@ -216,4 +231,4 @@ Pokud vám sale-bar ušetří práci, dejte mu prosím **[hvězdu na GitHubu](ht
 
 ## Licence
 
-[MIT](LICENSE) © Tomáš Motl
+[MIT](https://github.com/Thominho/sale-bar/blob/main/LICENSE) © Tomáš Motl

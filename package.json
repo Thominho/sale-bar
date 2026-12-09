@@ -1,6 +1,6 @@
 {
   "name": "sale-bar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Seasonal sale bars for any website: Black Friday, Christmas, Easter, Valentine's Day and 24 more events in one web component, with SVG art and Tailwind CSS inside.",
   "keywords": [
     "announcement-bar",
@@ -31,13 +31,16 @@
   "type": "module",
   "main": "dist/sale-bar.esm.js",
   "module": "dist/sale-bar.esm.js",
+  "types": "dist/sale-bar.d.ts",
   "unpkg": "dist/sale-bar.js",
   "jsdelivr": "dist/sale-bar.js",
   "exports": {
     ".": {
-      "import": "./dist/sale-bar.esm.js",
-      "default": "./dist/sale-bar.js"
-    }
+      "types": "./dist/sale-bar.d.ts",
+      "default": "./dist/sale-bar.esm.js"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"

@@ -56,6 +56,7 @@ async function buildJs() {
     esbuild.build({ ...common, outfile: p('dist/sale-bar.js'), format: 'iife', minify: true }),
     esbuild.build({ ...common, outfile: p('dist/sale-bar.esm.js'), format: 'esm', minify: true }),
   ]);
+  copyFileSync(p('src/sale-bar.d.ts'), p('dist/sale-bar.d.ts'));
   // __VERSION__ je v řetězci, define ho nenahradí
   for (const f of ['dist/sale-bar.js', 'dist/sale-bar.esm.js']) {
     writeFileSync(p(f), readFileSync(p(f), 'utf8').replace('__VERSION__', pkg.version));

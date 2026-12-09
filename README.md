@@ -1,17 +1,21 @@
 <div align="center">
 
-<img src="assets/showcase.png" alt="Sale bars for Black Friday, Christmas, Easter, Valentine's Day, Halloween and the summer sale" width="100%">
+<a href="https://github.com/Thominho/sale-bar/blob/main/README.md"><img alt="English" src="https://img.shields.io/badge/English-1c2024?style=for-the-badge"></a>
+<a href="https://github.com/Thominho/sale-bar/blob/main/README.cs.md"><img alt="Čeština" src="https://img.shields.io/badge/%C4%8Ce%C5%A1tina-e2e4df?style=for-the-badge"></a>
+
+<img src="https://raw.githubusercontent.com/Thominho/sale-bar/main/assets/showcase.png" alt="Sale bars for Black Friday, Christmas, Easter, Valentine's Day, Halloween and the summer sale" width="100%">
 
 # sale-bar
 
 **Seasonal sale bars for any website.**<br>
 One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day and 24 more events, on the right dates, each with its own SVG art.
 
-[**Live demo**](https://thominho.github.io/sale-bar/) &nbsp;|&nbsp; [Install](#quick-start) &nbsp;|&nbsp; [All events](#events) &nbsp;|&nbsp; [Česky](README.cs.md)
+[**Live demo**](https://thominho.github.io/sale-bar/) &nbsp;|&nbsp; [Install](#quick-start) &nbsp;|&nbsp; [All events](#events)
 
-[![MIT licence](https://img.shields.io/github/license/Thominho/sale-bar?color=1c2024)](LICENSE)
-[![File size](https://img.shields.io/github/size/Thominho/sale-bar/dist/sale-bar.js?label=sale-bar.js&color=1c2024)](dist/sale-bar.js)
-[![No dependencies](https://img.shields.io/badge/dependencies-none-1c2024)](package.json)
+[![MIT licence](https://img.shields.io/github/license/Thominho/sale-bar?color=1c2024)](https://github.com/Thominho/sale-bar/blob/main/LICENSE)
+[![File size](https://img.shields.io/github/size/Thominho/sale-bar/dist/sale-bar.js?label=sale-bar.js&color=1c2024)](https://github.com/Thominho/sale-bar/blob/main/dist/sale-bar.js)
+[![No dependencies](https://img.shields.io/badge/dependencies-none-1c2024)](https://github.com/Thominho/sale-bar/blob/main/package.json)
+[![npm](https://img.shields.io/npm/v/sale-bar?color=1c2024)](https://www.npmjs.com/package/sale-bar)
 [![jsDelivr](https://data.jsdelivr.com/v1/package/gh/Thominho/sale-bar/badge)](https://www.jsdelivr.com/package/gh/Thominho/sale-bar)
 [![GitHub stars](https://img.shields.io/github/stars/Thominho/sale-bar?color=1c2024)](https://github.com/Thominho/sale-bar/stargazers)
 
@@ -32,7 +36,7 @@ One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day an
 Add the script once and place the bar where it should appear, usually right after `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.0/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/sale"></sale-bar>
 ```
@@ -45,10 +49,21 @@ Only one event, with your own offer:
 <sale-bar event="black-friday" discount="50" code="BF50" href="/sale"></sale-bar>
 ```
 
-As an ES module:
+### npm
+
+```bash
+npm install sale-bar
+```
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.0/dist/sale-bar.esm.js';
+import 'sale-bar';               // registers <sale-bar>
+import SaleBar from 'sale-bar';  // the JavaScript API, TypeScript types included
+```
+
+Or as an ES module straight from the CDN:
+
+```js
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.esm.js';
 ```
 
 Try every option in the [configurator on the demo page](https://thominho.github.io/sale-bar/#configure).
@@ -205,7 +220,7 @@ npm run dev      # rebuild on every change
 python3 -m http.server 8141 --directory docs   # demo on http://localhost:8141
 ```
 
-The art for each event is a small JavaScript file in [`src/art/`](src/art). To check a drawing without a browser:
+The art for each event is a small JavaScript file in [`src/art/`](https://github.com/Thominho/sale-bar/tree/main/src/art). To check a drawing without a browser:
 
 ```bash
 node scripts/preview-art.mjs --out build/art.png vanoce black-friday
@@ -230,4 +245,4 @@ If sale-bar saves you some work, please **[give it a star on GitHub](https://git
 
 ## Licence
 
-[MIT](LICENSE) © Tomáš Motl
+[MIT](https://github.com/Thominho/sale-bar/blob/main/LICENSE) © Tomáš Motl

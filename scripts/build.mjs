@@ -1,7 +1,7 @@
-// Sestavení: Tailwind → CSS pro Shadow DOM → jeden soubor dist/sale-bar.js (+ ESM) a demo v docs/.
+// Sestavení: Tailwind → CSS pro Shadow DOM → dist/sale-bar.js (+ ESM), kresby zvlášť v dist/art/ a demo v docs/.
 // node scripts/build.mjs [--watch]
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, watch, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, watch, existsSync, readdirSync, rmSync, cpSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
@@ -52,9 +52,16 @@ async function buildJs() {
     target: ['es2020'],
     banner: { js: `/*! sale-bar v${pkg.version} | MIT | https://github.com/Thominho/sale-bar */` },
   };
+  // Každá akce má vlastní soubor s kresbami, společné kousky jdou do shared-*.js
+  const art = readdirSync(p('src/art')).filter((f) => /^[a-z].*\.js$/.test(f)).map((f) => p('src/art', f));
+  rmSync(p('dist/art'), { recursive: true, force: true });
   await Promise.all([
-    esbuild.build({ ...common, outfile: p('dist/sale-bar.js'), format: 'iife', minify: true }),
-    esbuild.build({ ...common, outfile: p('dist/sale-bar.esm.js'), format: 'esm', minify: true }),
+    esbuild.build({ ...common, outfile: p('dist/sale-bar.js'), format: 'iife', minify: true, define: { ...common.define, __MODULE_URL__: 'undefined' } }),
+    esbuild.build({ ...common, outfile: p('dist/sale-bar.esm.js'), format: 'esm', minify: true, define: { ...common.define, __MODULE_URL__: 'import.meta.url' } }),
+    esbuild.build({
+      entryPoints: art, outdir: p('dist/art'), bundle: true, splitting: true, format: 'esm', minify: true,
+      chunkNames: 'shared-[hash]', legalComments: 'none', target: ['es2020'],
+    }),
   ]);
   copyFileSync(p('src/sale-bar.d.ts'), p('dist/sale-bar.d.ts'));
   // __VERSION__ je v řetězci, define ho nenahradí
@@ -65,6 +72,8 @@ async function buildJs() {
 
 function buildDocs() {
   copyFileSync(p('dist/sale-bar.js'), p('docs/sale-bar.js'));
+  rmSync(p('docs/art'), { recursive: true, force: true });
+  cpSync(p('dist/art'), p('docs/art'), { recursive: true });
   buildCss(p('docs/demo.src.css'), p('docs/demo.css'));
   const fontDir = p('node_modules/@fontsource-variable/schibsted-grotesk/files');
   mkdirSync(p('docs/fonts'), { recursive: true });
@@ -80,7 +89,9 @@ async function build() {
   await buildJs();
   if (existsSync(p('docs/demo.src.css'))) buildDocs();
   const size = readFileSync(p('dist/sale-bar.js')).length;
-  console.log(`hotovo za ${Date.now() - t} ms, dist/sale-bar.js ${(size / 1024).toFixed(1)} kB`);
+  const artFiles = readdirSync(p('dist/art'));
+  const artSize = artFiles.reduce((a, f) => a + readFileSync(p('dist/art', f)).length, 0);
+  console.log(`hotovo za ${Date.now() - t} ms, dist/sale-bar.js ${(size / 1024).toFixed(1)} kB, dist/art ${artFiles.length} souborů ${(artSize / 1024).toFixed(1)} kB`);
 }
 
 await build();

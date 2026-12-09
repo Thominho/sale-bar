@@ -29,14 +29,14 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 - **Uvnitř je Tailwind CSS.** Každou lištu lze vyexportovat i jako čisté HTML s třídami Tailwind CSS v4 pro weby, které Tailwind používají.
 - **Všechno, co akce potřebuje:** štítek se slevou, slevový kód, který se kliknutím zkopíruje, odpočet v posledních dnech, zavírání, které si lišta pamatuje.
 - **Šest podob:** lišta přes celou šířku, tenký textový proužek, běžící text, velký banner do stránky, plovoucí karta a plovoucí pilulka.
-- Česky i anglicky, respektuje `prefers-reduced-motion`, ovladatelná klávesnicí, bez závislostí. Jeden soubor o velikosti zhruba 64 kB po kompresi gzip, včetně všech 41 ilustrací.
+- Česky i anglicky, respektuje `prefers-reduced-motion`, ovladatelná klávesnicí, bez závislostí. Zhruba 20 kB po kompresi gzip. Kresby se stahují jen pro akci, která se zrovna ukazuje, další 1–2 kB.
 
 ## Rychlý start
 
 Jednou přidejte skript a lištu vložte tam, kde se má zobrazit, obvykle hned za `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/akce"></sale-bar>
 ```
@@ -52,10 +52,20 @@ Jen jedna akce s vlastní nabídkou:
 Jako ES modul:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.esm.js';
 ```
 
 Všechny možnosti si vyzkoušíte v [konfigurátoru na demo stránce](https://thominho.github.io/sale-bar/#configure).
+
+### Soubory na vlastním serveru
+
+Kresby každé akce jsou v samostatném souboru v `dist/art/` a stahují se, až když se daná akce ukazuje. Zkopírujte celou složku `dist/`, aby `art/` zůstala vedle `sale-bar.js`. Pokud musí kresby ležet jinde, řekněte liště kde:
+
+```js
+SaleBar.configure({ artBase: '/assets/sale-bar/' });   // načte /assets/sale-bar/art/<akce>.js
+```
+
+Když se kresby nenačtou, lišta se ukáže i tak, jen bez obrázků.
 
 ## Akce
 
@@ -183,7 +193,7 @@ Karta a pilulka plavou nad stránkou. S `position="inline"` je vložíte do vlas
 Pokud je váš web postavený na Tailwind CSS v4, můžete se obejít bez skriptu a vložit čisté HTML. Zkopírujte ho z [demo stránky](https://thominho.github.io/sale-bar/#gallery), nebo ho vygenerujte:
 
 ```js
-const html = SaleBar.toHTML({ event: 'vanoce', discount: '20', href: '/akce' });
+const html = await SaleBar.toHTML({ event: 'vanoce', discount: '20', href: '/akce' });
 ```
 
 Čisté HTML nemá odpočet, zavírací tlačítko ani automatická data, ta potřebují skript.
@@ -194,7 +204,8 @@ const html = SaleBar.toHTML({ event: 'vanoce', discount: '20', href: '/akce' });
 SaleBar.active(new Date('2026-11-27'));   // [{ id: 'black-friday', start, end }]
 SaleBar.calendar(2027);                    // všechny akce s daty v roce 2027
 SaleBar.events;                            // definice: názvy, texty, barvy
-SaleBar.icon('velikonoce');                // ikona akce jako <svg>
+await SaleBar.icon('velikonoce');          // ikona akce jako <svg>
+await SaleBar.loadArt(['vanoce']);         // načíst kresby předem
 
 document.addEventListener('sale-bar:click', (e) => {
   // e.detail = { event: 'black-friday', href: '…' }
@@ -228,7 +239,7 @@ Aktuální Chrome, Edge, Firefox a Safari (Safari 16.4+, Chrome 111+, Firefox 12
 
 ```bash
 npm install
-npm run build    # dist/sale-bar.js, dist/sale-bar.esm.js a demo v docs/
+npm run build    # dist/sale-bar.js, dist/sale-bar.esm.js, dist/art/ a demo v docs/
 npm run dev      # sestavení při každé změně
 python3 -m http.server 8141 --directory docs   # demo na http://localhost:8141
 ```

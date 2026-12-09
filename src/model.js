@@ -1,5 +1,5 @@
 import { EVENTS, DEFAULTS, byId } from './events.js';
-import ART from './art/index.js';
+import { artFor, setArtBase } from './art-loader.js';
 import { parseDate, endOfDay, formatDay, formatRemaining } from './dates.js';
 
 const VARIANTS = ['bar', 'card', 'strip', 'ticker', 'banner', 'pill'];
@@ -9,6 +9,7 @@ const config = { lang: null, events: {} };
 // Globální nastavení: SaleBar.configure({ lang: 'cs', events: { 'black-friday': { title, code, until, … } } })
 export function configure(cfg = {}) {
   if (cfg.lang) config.lang = cfg.lang;
+  if ('artBase' in cfg) setArtBase(cfg.artBase);
   for (const [id, ov] of Object.entries(cfg.events || {})) {
     config.events[id] = { ...(config.events[id] || {}), ...ov };
   }
@@ -113,8 +114,8 @@ export function buildModel(opts) {
     return s.replace(/\{end\}(\.)?/, (_, dot) => day + (dot && !day.endsWith('.') ? '.' : ''));
   };
 
-  const artSrc = ART[ev.id];
-  const art = typeof artSrc === 'function' ? artSrc({ date: now, lang }) : artSrc;
+  // undefined = kresba se ještě načítá, null = nenačetla se (lišta se ukáže bez ní)
+  const art = artFor(ev.id, { date: now, lang });
 
   const countdownMode = o('countdown') ?? ev.countdown ?? 'auto';
   const remaining = end ? end - now : Infinity;

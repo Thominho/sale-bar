@@ -29,14 +29,14 @@ One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day an
 - **Tailwind CSS inside.** Every bar can also be exported as plain HTML with Tailwind CSS v4 classes for sites that use Tailwind.
 - **Everything a sale needs:** discount badge, coupon code that copies on click, countdown for the last days, a close button that remembers.
 - **Six looks:** a full-width bar, a thin text strip, a scrolling ticker, a big banner for your page, a floating card and a floating pill.
-- Czech and English texts, respects `prefers-reduced-motion`, keyboard friendly, no dependencies. One file of about 64 kB gzipped, all 41 illustrations included.
+- Czech and English texts, respects `prefers-reduced-motion`, keyboard friendly, no dependencies. About 20 kB gzipped. The art is loaded only for the event that is shown, 1–2 kB more.
 
 ## Quick start
 
 Add the script once and place the bar where it should appear, usually right after `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/sale"></sale-bar>
 ```
@@ -52,10 +52,20 @@ Only one event, with your own offer:
 As an ES module:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.esm.js';
 ```
 
 Try every option in the [configurator on the demo page](https://thominho.github.io/sale-bar/#configure).
+
+### Hosting the files yourself
+
+The art for each event is a separate file in `dist/art/`, loaded only when that event is shown. Copy the whole `dist/` folder, so `art/` stays next to `sale-bar.js`. If you have to put the art somewhere else, tell the bar where:
+
+```js
+SaleBar.configure({ artBase: '/assets/sale-bar/' });   // loads /assets/sale-bar/art/<event>.js
+```
+
+If the art can't be loaded, the bar still shows, only without the drawings.
 
 ## Events
 
@@ -186,7 +196,7 @@ The card and the pill float over the page. Use `position="inline"` to put them i
 If your site is built with Tailwind CSS v4 you can skip the script and paste plain HTML. Copy it from the [demo page](https://thominho.github.io/sale-bar/#gallery), or generate it:
 
 ```js
-const html = SaleBar.toHTML({ event: 'vanoce', discount: '20', href: '/sale', lang: 'en' });
+const html = await SaleBar.toHTML({ event: 'vanoce', discount: '20', href: '/sale', lang: 'en' });
 ```
 
 Plain HTML has no countdown, no close button and no automatic dates, because those need the script.
@@ -197,7 +207,8 @@ Plain HTML has no countdown, no close button and no automatic dates, because tho
 SaleBar.active(new Date('2026-11-27'));   // [{ id: 'black-friday', start, end }]
 SaleBar.calendar(2027);                    // every event with its dates in 2027
 SaleBar.events;                            // definitions: names, texts, colours
-SaleBar.icon('velikonoce');                // the event's icon as <svg>
+await SaleBar.icon('velikonoce');          // the event's icon as <svg>
+await SaleBar.loadArt(['vanoce']);         // load the art ahead of time
 
 document.addEventListener('sale-bar:click', (e) => {
   // e.detail = { event: 'black-friday', href: '…' }
@@ -231,7 +242,7 @@ Current Chrome, Edge, Firefox and Safari (Safari 16.4+, Chrome 111+, Firefox 128
 
 ```bash
 npm install
-npm run build    # dist/sale-bar.js, dist/sale-bar.esm.js and the demo in docs/
+npm run build    # dist/sale-bar.js, dist/sale-bar.esm.js, dist/art/ and the demo in docs/
 npm run dev      # rebuild on every change
 python3 -m http.server 8141 --directory docs   # demo on http://localhost:8141
 ```
@@ -246,7 +257,7 @@ node scripts/preview-art.mjs --out build/art.png vanoce black-friday
 src/
   events.js      event definitions: dates, texts, colours, effects
   dates.js       Easter, Black Friday, Advent and other calculations
-  art/           SVG art, one file per event
+  art/           SVG art, one file per event, built to dist/art/<event>.js
   render.js      HTML of all six looks (Tailwind classes)
   element.js     the <sale-bar> web component
   styles.css     Tailwind entry for the component's Shadow DOM

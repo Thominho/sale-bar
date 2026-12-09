@@ -3,7 +3,7 @@
   const SB = window.SaleBar;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const CDN = 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.js';
+  const CDN = 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.0/dist/sale-bar.js';
 
   const T = {
     en: {
@@ -171,7 +171,7 @@
             return `<div class="grid h-8 items-center" style="grid-template-columns:${LABEL} 1fr" data-row="${c.id}">
               <label class="flex min-w-0 cursor-pointer items-center gap-2 pr-3 text-sm">
                 <input type="checkbox" class="size-3.5 shrink-0 accent-ink" data-include="${c.id}" ${on ? 'checked' : ''}>
-                <span class="size-6 shrink-0 rounded-[5px] p-0.5 [&>svg]:size-full" style="background:${c.ev.colors.bg}">${SB.icon(c.id, c.start)}</span>
+                <span class="size-6 shrink-0 rounded-[5px] p-0.5 [&>svg]:size-full" style="background:${c.ev.colors.bg}" data-icon="${c.id}"></span>
                 <span class="truncate" data-name>${name(c.ev)}</span>
               </label>
               <div class="relative h-full cursor-pointer" data-track>
@@ -187,6 +187,14 @@
         <span class="text-xs font-semibold text-mute">${y}</span>
         <input type="range" class="day-range w-full cursor-ew-resize" id="day" min="0" max="${total - 1}" value="${state.day}" aria-label="Day of the year">
       </div>`;
+
+    // ikony se načítají až s kresbami akcí
+    for (const c of cal) {
+      SB.icon(c.id, c.start).then((svg) => {
+        const slot = timeline.querySelector(`[data-icon="${c.id}"]`);
+        if (slot) slot.innerHTML = svg;
+      });
+    }
 
     $('#day').addEventListener('input', (e) => { state.day = +e.target.value; syncDay(); });
     $$('[data-track]', timeline).forEach((tr) =>
@@ -294,7 +302,7 @@
     if (tag) copy(`<sale-bar ${attrString({ ...sampleAttrs(tag.dataset.copyTag, true), ...look })}></sale-bar>`, tag);
     if (tw) {
       const a = sampleAttrs(tw.dataset.copyTw, true);
-      copy(SB.toHTML({ ...a, lang, variant: state.variant }), tw);
+      SB.toHTML({ ...a, lang, variant: state.variant }).then((html) => copy(html, tw));
     }
   });
 
@@ -332,6 +340,7 @@
     return a;
   }
 
+  let configTicket = 0;
   function syncConfig() {
     const a = configAttrs();
     const preview = $('#config-preview');
@@ -348,7 +357,10 @@
       code.textContent = `<script src="${CDN}" defer></script>\n<sale-bar ${attrString(a)}></sale-bar>`;
     } else {
       code.parentElement.classList.add('whitespace-pre-wrap', 'break-all');
-      code.textContent = SB.toHTML({ ...a, title: a.heading, lang });
+      const ticket = ++configTicket;
+      SB.toHTML({ ...a, title: a.heading, lang }).then((html) => {
+        if (ticket === configTicket) code.textContent = html;
+      });
     }
     $('#tailwind-note').classList.toggle('hidden', tab !== 'tailwind');
   }

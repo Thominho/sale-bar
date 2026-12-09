@@ -92,6 +92,8 @@ export interface ToHTMLOptions extends Omit<EventSettings, 'heading' | 'colors' 
 
 export interface SaleBarConfig {
   lang?: Lang;
+  /** Folder that contains art/<event>.js. Defaults to the folder of sale-bar.js. */
+  artBase?: string;
   events?: Partial<Record<EventId, EventSettings>>;
 }
 
@@ -111,17 +113,19 @@ export interface SaleBarAPI {
   /** Events valid on the given day, best match first. */
   active(date?: Date, ids?: EventId[]): ActiveEvent[];
   calendar(year: number, ids?: EventId[]): CalendarEntry[];
-  /** Plain HTML with Tailwind CSS v4 classes (no countdown, no close button). */
-  toHTML(options: ToHTMLOptions): string;
-  /** The event's icon as an <svg> string. */
-  icon(id: EventId, date?: Date): string;
+  /** Plain HTML with Tailwind CSS v4 classes (no countdown, no close button). Loads the event's art first. */
+  toHTML(options: ToHTMLOptions): Promise<string>;
+  /** The event's icon as an <svg> string. Loads the event's art first. */
+  icon(id: EventId, date?: Date): Promise<string>;
+  /** Load the art ahead of time. Without arguments, for every event. */
+  loadArt(ids?: EventId | EventId[]): Promise<unknown[]>;
   dates: Record<string, (...args: any[]) => any>;
 }
 
 export declare const SaleBar: SaleBarAPI;
 export declare const EVENTS: SaleEvent[];
 export declare function configure(config: SaleBarConfig): SaleBarConfig;
-export declare function toHTML(options: ToHTMLOptions): string;
+export declare function toHTML(options: ToHTMLOptions): Promise<string>;
 export default SaleBar;
 
 type SaleBarEvent<T> = CustomEvent<T & { event: EventId }>;

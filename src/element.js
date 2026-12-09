@@ -2,6 +2,7 @@ import css from '../build/sale-bar.css';
 import { activeEvents, buildModel, detectLang } from './model.js';
 import { render } from './render.js';
 import { parseDate, formatRemaining } from './dates.js';
+import { loadArt } from './art-loader.js';
 
 let sheet = null;
 function styles(root) {
@@ -135,6 +136,18 @@ export class SaleBarElement extends HTMLElement {
     this._model = m;
     if (!m) return this._hide(now);
     if (this._isDismissed(m)) return this._hide(now);
+
+    // Kresba akce se stahuje zvlášť. Proužek ji nepotřebuje.
+    if (m.art === undefined && m.variant !== 'strip') {
+      loadArt(m.id).then(() => { if (this.isConnected) this.update(); });
+      if (!this._key && !this._artLate) {
+        // první zobrazení chvíli počká, ať se karta nebo banner hned po objevení nepřekreslí
+        clearTimeout(this._artWait);
+        this._artWait = setTimeout(() => { this._artLate = true; this.update(); }, 1200);
+        return;
+      }
+    }
+    clearTimeout(this._artWait);
 
     const reduced = reducedMotion();
     const key = JSON.stringify([m.id, m.lang, m.variant, m.title, m.text, m.cta, m.href, m.code, m.discount, m.showCountdown, m.dismissible, !!m.particles, reduced, m.colors]) +

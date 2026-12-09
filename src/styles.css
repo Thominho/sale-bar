@@ -1,0 +1,40 @@
+@import "tailwindcss" source(none);
+@source "./render.js";
+@source "./particles.js";
+@source "./events.js";
+
+:host {
+  display: block;
+  font-family: var(--sale-bar-font, inherit);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-align: start;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:host([position="top"]) {
+  position: sticky;
+  top: 0;
+  z-index: 2147482000;
+}
+:host([position="bottom"]) {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 2147482000;
+}
+:host([variant="card"]) {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2147482000;
+  width: max-content;
+}
+:host([variant="card"][position="bottom-right"]) {
+  left: auto;
+  right: 1rem;
+}
+:host([variant="card"][position="inline"]) {
+  position: relative;
+  inset: auto;
+}

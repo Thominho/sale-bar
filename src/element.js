@@ -1,0 +1,228 @@
+import css from '../build/sale-bar.css';
+import { activeEvents, buildModel, detectLang } from './model.js';
+import { render } from './render.js';
+import { parseDate, formatRemaining } from './dates.js';
+
+let sheet = null;
+function styles(root) {
+  try {
+    if (!sheet) {
+      sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+    }
+    root.adoptedStyleSheets = [sheet];
+  } catch {
+    const style = document.createElement('style');
+    style.textContent = css;
+    root.prepend(style);
+  }
+}
+
+const ATTRS = [
+  'event', 'events', 'date', 'lang', 'variant', 'position', 'heading', 'text', 'cta', 'href', 'code',
+  'discount', 'from', 'until', 'countdown', 'dismissible', 'effects',
+];
+
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function storage() {
+  try { return window.localStorage; } catch { return null; }
+}
+
+export class SaleBarElement extends HTMLElement {
+  static observedAttributes = ATTRS;
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    styles(this.shadowRoot);
+    this._key = '';
+    this._timer = 0;
+    this._offset = 0;
+    this._shownId = '';
+    this.shadowRoot.addEventListener('click', (e) => this._onClick(e));
+  }
+
+  connectedCallback() {
+    this.update();
+  }
+
+  disconnectedCallback() {
+    clearTimeout(this._timer);
+  }
+
+  attributeChangedCallback() {
+    if (this.isConnected) this.update();
+  }
+
+  // Aktuální čas (případně posunutý atributem date nebo ?sale-bar-date= pro náhled)
+  now() {
+    const forced = this.getAttribute('date') || new URLSearchParams(location.search).get('sale-bar-date');
+    if (!forced) return new Date();
+    const t = parseDate(forced, new Date().getFullYear());
+    if (!t) return new Date();
+    if (!/[T ]\d/.test(forced)) {
+      const real = new Date();
+      t.setHours(real.getHours(), real.getMinutes(), real.getSeconds());
+    }
+    if (this._forced !== forced) {
+      this._forced = forced;
+      this._offset = t - Date.now();
+    }
+    return new Date(Date.now() + this._offset);
+  }
+
+  _overrides() {
+    const script = this.querySelector('script[type="application/json"]');
+    if (!script) return {};
+    if (script._parsed) return script._parsed;
+    try {
+      script._parsed = JSON.parse(script.textContent);
+    } catch (err) {
+      console.warn('[sale-bar] Neplatný JSON v <script type="application/json">:', err.message);
+      script._parsed = {};
+    }
+    return script._parsed;
+  }
+
+  get model() {
+    return this._model || null;
+  }
+
+  update() {
+    clearTimeout(this._timer);
+    const now = this.now();
+    const attr = (n) => this.getAttribute(n);
+    const overrides = this._overrides();
+    let id = attr('event') || 'auto';
+    let start = null;
+    let end = null;
+
+    if (id === 'auto') {
+      const ids = (attr('events') || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const active = activeEvents(now, ids, overrides)[0];
+      if (!active) return this._hide(now);
+      id = active.ev.id;
+      start = active.start;
+      if (active.end.getFullYear() < 9999) end = active.end;
+    }
+
+    const m = buildModel({
+      event: id,
+      lang: attr('lang') ? (attr('lang').startsWith('cs') ? 'cs' : 'en') : detectLang(this),
+      variant: attr('variant'),
+      now,
+      start,
+      end,
+      title: attr('heading'),
+      text: attr('text'),
+      cta: attr('cta'),
+      href: attr('href'),
+      code: attr('code'),
+      discount: attr('discount'),
+      from: attr('from'),
+      until: attr('until'),
+      countdown: attr('countdown'),
+      dismissible: attr('dismissible') !== 'false',
+      effects: attr('effects'),
+      overrides: overrides[id],
+    });
+    this._model = m;
+    if (!m) return this._hide(now);
+    if (this._isDismissed(m)) return this._hide(now);
+
+    const reduced = reducedMotion();
+    const key = JSON.stringify([m.id, m.lang, m.variant, m.title, m.text, m.cta, m.href, m.code, m.discount, m.showCountdown, m.dismissible, !!m.particles, reduced, m.colors]) +
+      (m.art?.left?.svg?.length || 0);
+    if (key !== this._key) {
+      this._key = key;
+      this.shadowRoot.innerHTML = render(m, { reduced });
+    }
+    this.hidden = false;
+    this.setAttribute('data-event', m.id);
+    if (this._shownId !== m.id) {
+      this._shownId = m.id;
+      this._emit('sale-bar:show', { event: m.id });
+    }
+    this._tick(m);
+  }
+
+  _tick(m) {
+    const node = this.shadowRoot.querySelector('[data-countdown]');
+    const step = () => {
+      const now = this.now();
+      if (m.end && now > m.end) return this.update();
+      if (node && m.end) node.textContent = formatRemaining(m.end - now, m.lang);
+      this._timer = setTimeout(step, node ? 1000 - (Date.now() % 1000) + 5 : 60000);
+    };
+    this._timer = setTimeout(step, node ? 1000 - (Date.now() % 1000) + 5 : 60000);
+  }
+
+  _hide(now) {
+    this.hidden = true;
+    this._key = '';
+    this._shownId = '';
+    this.shadowRoot.innerHTML = '';
+    this.removeAttribute('data-event');
+    // za minutu zkusit znovu (začátek další akce)
+    this._timer = setTimeout(() => this.update(), 60000);
+  }
+
+  _storageKey(m) {
+    const day = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const stamp = this.getAttribute('dismiss-key') || (m.start ? day(m.start) : m.end ? day(m.end) : m.code || '');
+    return `sale-bar:${m.id}:${stamp}`;
+  }
+
+  _isDismissed(m) {
+    return storage()?.getItem(this._storageKey(m)) === '1';
+  }
+
+  close() {
+    const m = this._model;
+    if (!m) return;
+    storage()?.setItem(this._storageKey(m), '1');
+    this._emit('sale-bar:close', { event: m.id });
+    const box = this.shadowRoot.firstElementChild;
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      this.style.overflow = '';
+      this._hide();
+    };
+    if (!box || reducedMotion() || document.hidden) return done();
+    const anim = m.variant === 'card'
+      ? box.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(8px)' }], { duration: 200, easing: 'ease-in' })
+      : this.animate([{ height: `${this.offsetHeight}px` }, { height: '0px' }], { duration: 260, easing: 'cubic-bezier(.4,0,.2,1)' });
+    this.style.overflow = 'hidden';
+    anim.onfinish = done;
+    // pojistka: v neaktivní záložce animace nemusí doběhnout
+    setTimeout(done, 400);
+  }
+
+  async _onClick(e) {
+    const t = e.target.closest('button, a');
+    if (!t) return;
+    if (t.hasAttribute('data-close')) return this.close();
+    if (t.hasAttribute('data-cta')) return this._emit('sale-bar:click', { event: this._model?.id, href: t.href });
+    if (t.hasAttribute('data-copy')) {
+      const code = t.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        return;
+      }
+      const label = t.querySelector('[data-code-label]');
+      if (label) {
+        label.textContent = this._model.labels.copied;
+        setTimeout(() => { label.textContent = code; }, 1600);
+      }
+      this._emit('sale-bar:copy', { event: this._model?.id, code });
+    }
+  }
+
+  _emit(type, detail) {
+    this.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
+  }
+}

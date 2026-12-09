@@ -1,0 +1,56 @@
+{
+  "name": "sale-bar",
+  "version": "0.1.0",
+  "description": "Seasonal sale bars for any website: Black Friday, Christmas, Easter, Valentine's Day and 24 more events in one web component, with SVG art and Tailwind CSS inside.",
+  "keywords": [
+    "announcement-bar",
+    "sale-banner",
+    "promo-bar",
+    "black-friday",
+    "christmas",
+    "seasonal",
+    "web-component",
+    "custom-element",
+    "tailwindcss",
+    "countdown",
+    "ecommerce",
+    "banner",
+    "svg",
+    "holiday"
+  ],
+  "homepage": "https://thominho.github.io/sale-bar/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thominho/sale-bar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Thominho/sale-bar/issues"
+  },
+  "license": "MIT",
+  "author": "Tomáš Motl",
+  "type": "module",
+  "main": "dist/sale-bar.esm.js",
+  "module": "dist/sale-bar.esm.js",
+  "unpkg": "dist/sale-bar.js",
+  "jsdelivr": "dist/sale-bar.js",
+  "exports": {
+    ".": {
+      "import": "./dist/sale-bar.esm.js",
+      "default": "./dist/sale-bar.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch"
+  },
+  "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

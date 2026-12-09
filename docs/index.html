@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sale-bar: seasonal sale bars for any website</title>
+  <meta name="description" content="One web component that shows the right sale bar for Black Friday, Christmas, Easter, Valentine's Day and 24 more events, on the right dates. Tailwind CSS inside, works on any site.">
+  <meta property="og:title" content="sale-bar: seasonal sale bars for any website">
+  <meta property="og:description" content="Black Friday, Christmas, Easter and 25 more events. One tag, the right bar on the right dates.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thominho.github.io/sale-bar/">
+  <meta property="og:image" content="https://thominho.github.io/sale-bar/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="demo.css">
+  <script src="sale-bar.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body class="min-h-screen font-sans text-ink">
+
+  <!-- Skutečná lišta: řídí ji kalendář níže -->
+  <sale-bar id="live" event="auto" href="#gallery" dismissible="false"></sale-bar>
+
+  <header class="mx-auto max-w-6xl px-5 pt-8 sm:px-8">
+    <div class="flex items-center justify-between gap-4">
+      <a href="./" class="text-lg font-extrabold tracking-tight whitespace-nowrap">sale-bar</a>
+      <div class="flex items-center gap-2 text-sm">
+        <div role="group" aria-label="Language" class="flex rounded-full border border-line bg-panel p-0.5">
+          <button type="button" data-lang="cs" class="cursor-pointer rounded-full px-3 py-1 font-semibold text-mute aria-pressed:bg-ink aria-pressed:text-white">CZ</button>
+          <button type="button" data-lang="en" class="cursor-pointer rounded-full px-3 py-1 font-semibold text-mute aria-pressed:bg-ink aria-pressed:text-white">EN</button>
+        </div>
+        <a href="https://github.com/Thominho/sale-bar" class="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 font-semibold text-white hover:bg-ink/85">
+          <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+          <span class="max-sm:hidden" data-i18n="star">Star on GitHub</span><span class="sm:hidden">GitHub</span>
+        </a>
+      </div>
+    </div>
+
+    <h1 class="mt-14 max-w-4xl text-[clamp(2.6rem,7vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance" data-i18n="h1">Sale bars for the whole year</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-mute sm:text-xl" data-i18n="lead">Put one tag on your site. The bar shows Black Friday, Christmas, Easter or Mother's Day by itself, always on the right dates, with art for every event.</p>
+
+    <div class="mt-8 flex max-w-2xl items-stretch overflow-hidden rounded-xl border border-line bg-panel">
+      <pre class="m-0 min-w-0 flex-1 overflow-x-auto px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed"><code id="hero-code"></code></pre>
+      <button type="button" data-copy-from="hero-code" class="shrink-0 cursor-pointer border-l border-line px-4 text-sm font-semibold hover:bg-paper" data-i18n="copy">Copy</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Kalendář -->
+    <section id="year" class="mx-auto mt-16 max-w-6xl px-5 sm:px-8" aria-labelledby="year-title">
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <div>
+          <h2 id="year-title" class="text-2xl font-bold tracking-tight" data-i18n="yearTitle">The year at a glance</h2>
+          <p class="mt-1 max-w-xl text-mute" data-i18n="yearHelp">Drag the marker or click a day. The bar at the top of this page shows what your visitors would see that day.</p>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" id="year-prev" class="grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-panel hover:border-ink" aria-label="Previous year"><svg class="size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span id="year-label" class="w-16 text-center text-lg font-bold tabular-nums">2026</span>
+          <button type="button" id="year-next" class="grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-panel hover:border-ink" aria-label="Next year"><svg class="size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-2xl border border-line bg-panel p-4 sm:p-6">
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <p id="day-label" class="text-xl font-bold"></p>
+          <p id="day-status" class="text-mute"></p>
+          <button type="button" id="today" class="ml-auto cursor-pointer text-sm font-semibold underline decoration-line underline-offset-4 hover:decoration-ink" data-i18n="today">Today</button>
+        </div>
+
+        <div class="mt-5 overflow-x-auto">
+          <div id="timeline" class="relative min-w-[760px]">
+            <!-- vyplní demo.js -->
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-mute" data-i18n="optIn">Events with an empty box are off by default. Tick them to include them in event="auto".</p>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section id="gallery" class="mx-auto mt-20 max-w-6xl px-5 sm:px-8" aria-labelledby="gallery-title">
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <div>
+          <h2 id="gallery-title" class="text-2xl font-bold tracking-tight" data-i18n="galleryTitle">All 28 events</h2>
+          <p class="mt-1 max-w-xl text-mute" data-i18n="galleryHelp">Every bar can be copied as a tag for any website, or as plain HTML with Tailwind CSS v4 classes.</p>
+        </div>
+        <div role="group" aria-label="Variant" class="flex rounded-full border border-line bg-panel p-0.5 text-sm">
+          <button type="button" data-variant="bar" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantBar">Bar</button>
+          <button type="button" data-variant="card" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantCard">Card</button>
+        </div>
+      </div>
+      <div id="gallery-list" class="mt-8"></div>
+    </section>
+
+    <!-- Nastavení -->
+    <section id="configure" class="mx-auto mt-20 max-w-6xl px-5 sm:px-8" aria-labelledby="config-title">
+      <h2 id="config-title" class="text-2xl font-bold tracking-tight" data-i18n="configTitle">Make your own</h2>
+      <p class="mt-1 max-w-xl text-mute" data-i18n="configHelp">Fill in your offer and copy the code. Empty fields keep the default text for the event.</p>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-[22rem_1fr]">
+        <form id="config" class="grid content-start gap-4 rounded-2xl border border-line bg-panel p-5 text-sm" autocomplete="off">
+          <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fEvent">Event</span>
+            <select name="event" class="w-full min-w-0 rounded-lg border border-line bg-white px-3 py-2"></select></label>
+          <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fHeading">Heading</span>
+            <input name="heading" class="w-full min-w-0 rounded-lg border border-line px-3 py-2"></label>
+          <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fText">Text</span>
+            <input name="text" class="w-full min-w-0 rounded-lg border border-line px-3 py-2"></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fDiscount">Discount</span>
+              <input name="discount" placeholder="20" class="w-full min-w-0 rounded-lg border border-line px-3 py-2"></label>
+            <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fCode">Code</span>
+              <input name="code" placeholder="VANOCE20" class="w-full min-w-0 rounded-lg border border-line px-3 py-2 uppercase"></label>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fCta">Button</span>
+              <input name="cta" class="w-full min-w-0 rounded-lg border border-line px-3 py-2"></label>
+            <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fHref">Link</span>
+              <input name="href" value="/akce" class="w-full min-w-0 rounded-lg border border-line px-3 py-2"></label>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fUntil">Ends</span>
+              <input name="until" type="datetime-local" class="w-full min-w-0 rounded-lg border border-line px-3 py-2"></label>
+            <label class="grid gap-1.5"><span class="font-semibold" data-i18n="fCountdown">Countdown</span>
+              <select name="countdown" class="w-full min-w-0 rounded-lg border border-line bg-white px-3 py-2">
+                <option value="" data-i18n="cdAuto">Last 7 days</option>
+                <option value="on" data-i18n="cdOn">Always</option>
+                <option value="off" data-i18n="cdOff">Never</option>
+              </select></label>
+          </div>
+          <fieldset class="grid gap-1.5"><legend class="mb-1.5 font-semibold" data-i18n="fVariant">Look</legend>
+            <div class="flex gap-4">
+              <label class="flex items-center gap-2"><input type="radio" name="variant" value="bar" checked> <span data-i18n="variantBar">Bar</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="variant" value="card"> <span data-i18n="variantCard">Card</span></label>
+            </div>
+          </fieldset>
+          <label class="flex items-center gap-2"><input type="checkbox" name="effects" checked> <span data-i18n="fEffects">Snow, hearts, leaves and other effects</span></label>
+        </form>
+
+        <div class="grid min-w-0 content-start gap-4">
+          <div id="config-preview" class="grid min-h-40 place-items-center overflow-hidden rounded-2xl border border-line bg-[repeating-linear-gradient(135deg,#fff_0_10px,#f6f7f5_10px_20px)] p-0"></div>
+          <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+            <div role="tablist" class="flex border-b border-line text-sm">
+              <button type="button" role="tab" data-tab="tag" class="cursor-pointer px-4 py-2.5 font-semibold text-mute aria-selected:text-ink aria-selected:shadow-[inset_0_-2px_0_var(--color-ink)]" data-i18n="tabTag">Any website</button>
+              <button type="button" role="tab" data-tab="tailwind" class="cursor-pointer px-4 py-2.5 font-semibold text-mute aria-selected:text-ink aria-selected:shadow-[inset_0_-2px_0_var(--color-ink)]" data-i18n="tabTailwind">Tailwind HTML</button>
+              <button type="button" data-copy-from="config-code" class="ml-auto cursor-pointer border-l border-line px-4 font-semibold hover:bg-paper" data-i18n="copy">Copy</button>
+            </div>
+            <pre class="m-0 max-h-80 overflow-auto px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed"><code id="config-code"></code></pre>
+          </div>
+          <p id="tailwind-note" class="hidden text-sm text-mute" data-i18n="tailwindNote">Plain HTML for sites built with Tailwind CSS v4. It has no countdown and no close button, because those need the script.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instalace -->
+    <section id="install" class="mx-auto mt-20 max-w-6xl px-5 sm:px-8" aria-labelledby="install-title">
+      <h2 id="install-title" class="text-2xl font-bold tracking-tight" data-i18n="installTitle">Install</h2>
+      <ol class="mt-6 grid gap-6 lg:grid-cols-3">
+        <li class="grid content-start gap-3">
+          <p><span class="font-semibold" data-i18n="step1">Add the script</span> <span class="text-mute" data-i18n="step1b">once, before &lt;/body&gt;.</span></p>
+          <pre class="m-0 overflow-x-auto rounded-xl border border-line bg-panel px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed"><code id="install-script"></code></pre>
+        </li>
+        <li class="grid content-start gap-3">
+          <p><span class="font-semibold" data-i18n="step2">Place the bar</span> <span class="text-mute" data-i18n="step2b">where it should appear, usually first in &lt;body&gt;.</span></p>
+          <pre class="m-0 overflow-x-auto rounded-xl border border-line bg-panel px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed"><code>&lt;sale-bar event="auto" href="/akce"&gt;&lt;/sale-bar&gt;</code></pre>
+        </li>
+        <li class="grid content-start gap-3">
+          <p><span class="font-semibold" data-i18n="step3">Set your offers</span> <span class="text-mute" data-i18n="step3b">per event, if you want different texts or dates.</span></p>
+          <pre class="m-0 overflow-x-auto rounded-xl border border-line bg-panel px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed"><code id="install-json"></code></pre>
+        </li>
+      </ol>
+      <p class="mt-6 text-mute"><span data-i18n="docsMore">Attributes, events and the JavaScript API are described in the</span> <a class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink" href="https://github.com/Thominho/sale-bar#readme">README</a>.</p>
+    </section>
+  </main>
+
+  <footer class="mx-auto mt-24 max-w-6xl border-t border-line px-5 py-10 text-sm text-mute sm:px-8">
+    <p><span data-i18n="footer">MIT licence. If sale-bar saves you some time, a star on GitHub helps other people find it. Thank you!</span>
+      <a class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink" href="https://github.com/Thominho/sale-bar">github.com/Thominho/sale-bar</a></p>
+  </footer>
+</body>
+</html>

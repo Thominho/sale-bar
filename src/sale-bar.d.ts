@@ -5,7 +5,12 @@ export type EventId =
   | 'den-matek' | 'den-deti' | 'den-otcu' | 'leto' | 'skola' | 'podzim' | 'halloween'
   | 'singles-day' | 'svaty-martin' | 'black-friday' | 'cyber-monday' | 'advent' | 'mikulas'
   | 'doruceni-do-vanoc' | 'vanoce' | 'povanocni' | 'silvestr'
-  | 'vyprodej' | 'doprava-zdarma' | 'flash-sale' | 'vyroci';
+  | 'cinsky-novy-rok' | 'masopust' | 'sv-patrik' | 'den-ucitelu' | 'april' | 'den-zeme'
+  | 'den-piva' | 'den-zvirat' | 'giving-tuesday'
+  | 'vyprodej' | 'doprava-zdarma' | 'flash-sale' | 'vyroci'
+  | 'novinky' | 'darkove-poukazy' | 'otevreni' | 'soutez';
+
+export type Variant = 'bar' | 'strip' | 'ticker' | 'banner' | 'card' | 'pill';
 
 export type Lang = 'cs' | 'en';
 
@@ -55,7 +60,8 @@ export interface SaleEvent {
   /** true: no dates of its own */
   manual?: boolean;
   priority?: number;
-  range?: (year: number) => [Date, Date];
+  /** null when the event has no date that year */
+  range?: (year: number) => [Date, Date] | null;
   colors: EventColors;
   titleClass?: string;
   particles: { type: string; colors: string[] } | null;
@@ -78,7 +84,7 @@ export interface CalendarEntry {
 export interface ToHTMLOptions extends Omit<EventSettings, 'heading' | 'colors' | 'disabled'> {
   event: EventId;
   lang?: Lang;
-  variant?: 'bar' | 'card';
+  variant?: Variant;
   title?: string;
   effects?: 'off';
   now?: Date;

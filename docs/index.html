@@ -81,12 +81,16 @@
     <section id="gallery" class="mx-auto mt-20 max-w-6xl px-5 sm:px-8" aria-labelledby="gallery-title">
       <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
-          <h2 id="gallery-title" class="text-2xl font-bold tracking-tight" data-i18n="galleryTitle">All 28 events</h2>
+          <h2 id="gallery-title" class="text-2xl font-bold tracking-tight" data-i18n="galleryTitle">All 41 events</h2>
           <p class="mt-1 max-w-xl text-mute" data-i18n="galleryHelp">Every bar can be copied as a tag for any website, or as plain HTML with Tailwind CSS v4 classes.</p>
         </div>
-        <div role="group" aria-label="Variant" class="flex rounded-full border border-line bg-panel p-0.5 text-sm">
-          <button type="button" data-variant="bar" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantBar">Bar</button>
-          <button type="button" data-variant="card" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantCard">Card</button>
+        <div role="group" aria-label="Variant" class="flex max-w-full flex-wrap gap-0.5 rounded-3xl border border-line bg-panel p-0.5 text-sm">
+          <button type="button" data-variant="bar" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold whitespace-nowrap text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantBar">Bar</button>
+          <button type="button" data-variant="card" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold whitespace-nowrap text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantCard">Card</button>
+          <button type="button" data-variant="strip" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold whitespace-nowrap text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantStrip">Strip</button>
+          <button type="button" data-variant="ticker" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold whitespace-nowrap text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantTicker">Ticker</button>
+          <button type="button" data-variant="banner" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold whitespace-nowrap text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantBanner">Banner</button>
+          <button type="button" data-variant="pill" class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold whitespace-nowrap text-mute aria-pressed:bg-ink aria-pressed:text-white" data-i18n="variantPill">Pill</button>
         </div>
       </div>
       <div id="gallery-list" class="mt-8"></div>
@@ -128,9 +132,13 @@
               </select></label>
           </div>
           <fieldset class="grid gap-1.5"><legend class="mb-1.5 font-semibold" data-i18n="fVariant">Look</legend>
-            <div class="flex gap-4">
+            <div class="flex flex-wrap gap-x-4 gap-y-2">
               <label class="flex items-center gap-2"><input type="radio" name="variant" value="bar" checked> <span data-i18n="variantBar">Bar</span></label>
               <label class="flex items-center gap-2"><input type="radio" name="variant" value="card"> <span data-i18n="variantCard">Card</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="variant" value="strip"> <span data-i18n="variantStrip">Strip</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="variant" value="ticker"> <span data-i18n="variantTicker">Ticker</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="variant" value="banner"> <span data-i18n="variantBanner">Banner</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="variant" value="pill"> <span data-i18n="variantPill">Pill</span></label>
             </div>
           </fieldset>
           <label class="flex items-center gap-2"><input type="checkbox" name="effects" checked> <span data-i18n="fEffects">Snow, hearts, leaves and other effects</span></label>

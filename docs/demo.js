@@ -3,7 +3,7 @@
   const SB = window.SaleBar;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const CDN = 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.js';
+  const CDN = 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.js';
 
   const T = {
     en: {
@@ -16,9 +16,9 @@
       today: 'Today',
       optIn: 'Events with an empty box are off by default. Tick them to include them in event="auto".',
       shows: 'The bar shows', none: 'No event that day, the bar stays hidden',
-      galleryTitle: 'All 28 events',
+      galleryTitle: 'All {n} events',
       galleryHelp: 'Every bar can be copied as a tag for any website, or as plain HTML with Tailwind CSS v4 classes.',
-      variantBar: 'Bar', variantCard: 'Card',
+      variantBar: 'Bar', variantCard: 'Card', variantStrip: 'Strip', variantTicker: 'Ticker', variantBanner: 'Banner', variantPill: 'Pill',
       copyTag: 'Copy tag', copyTw: 'Copy Tailwind HTML',
       kindAuto: 'automatic', kindOpt: 'opt-in', kindManual: 'any time',
       configTitle: 'Make your own',
@@ -45,9 +45,9 @@
       today: 'Dnes',
       optIn: 'Akce s prázdným políčkem jsou ve výchozím stavu vypnuté. Zaškrtnutím je zařadíte do event="auto".',
       shows: 'Lišta ukazuje', none: 'Ten den žádná akce, lišta je skrytá',
-      galleryTitle: 'Všech 28 akcí',
+      galleryTitle: 'Všech {n} akcí',
       galleryHelp: 'Každou lištu můžete zkopírovat jako značku pro libovolný web, nebo jako čisté HTML s třídami Tailwind CSS v4.',
-      variantBar: 'Lišta', variantCard: 'Karta',
+      variantBar: 'Lišta', variantCard: 'Karta', variantStrip: 'Proužek', variantTicker: 'Běžící text', variantBanner: 'Banner', variantPill: 'Pilulka',
       copyTag: 'Kopírovat značku', copyTw: 'Kopírovat Tailwind HTML',
       kindAuto: 'automaticky', kindOpt: 'po zapnutí', kindManual: 'kdykoli',
       configTitle: 'Vlastní lišta',
@@ -78,10 +78,13 @@
     advent: { discount: '20' }, mikulas: { code: 'MIKULAS' }, vanoce: { discount: '20', code: 'VANOCE' },
     povanocni: { discount: '50' }, silvestr: { discount: '30' }, vyprodej: { discount: { cs: 'až 80 %', en: 'up to 80%' } },
     'flash-sale': { discount: '40' }, vyroci: { code: 'NAROZENINY' },
+    'cinsky-novy-rok': { discount: '18' }, masopust: { code: 'KOBLIHA' }, 'sv-patrik': { discount: '17' },
+    'den-ucitelu': { discount: '15' }, april: { discount: '25' }, 'den-zeme': { code: 'ZEME' },
+    'den-piva': { discount: '20' }, 'den-zvirat': { code: 'TLAPKA' }, otevreni: { discount: '10' },
   };
 
   let lang = (navigator.language || 'en').toLowerCase().startsWith('cs') ? 'cs' : 'en';
-  const t = (k) => T[lang][k] ?? T.en[k] ?? k;
+  const t = (k) => String(T[lang][k] ?? T.en[k] ?? k).replace('{n}', SB.events.length);
   const name = (ev) => ev.name[lang] || ev.name.cs;
   const val = (v) => (v && typeof v === 'object' ? v[lang] : v);
 
@@ -249,9 +252,14 @@
   function buildGallery() {
     const y = today.getFullYear();
     const cal = Object.fromEntries(SB.calendar(y, SB.events.map((e) => e.id)).map((c) => [c.id, c]));
-    const card = state.variant === 'card';
+    const v = state.variant;
+    const card = ['card', 'pill', 'banner'].includes(v);
     const list = $('#gallery-list');
-    list.className = card ? 'mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3' : 'mt-8';
+    list.className = {
+      card: 'mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3',
+      pill: 'mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2',
+      banner: 'mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2',
+    }[v] || 'mt-8';
 
     list.innerHTML = SB.events
       .map((ev) => {
@@ -262,12 +270,13 @@
         if (c) a.date = iso(new Date(c.start.getTime() + 864e5 * Math.min(1, Math.round((c.end - c.start) / 864e5))));
         if (ev.id === 'flash-sale') a.until = iso(today) + 'T' + String(Math.min(23, today.getHours() + 3)).padStart(2, '0') + ':45';
         a.dismissible = 'false';
-        if (card) { a.variant = 'card'; a.position = 'inline'; }
+        if (v !== 'bar') a.variant = v;
+        if (card) a.position = 'inline';
         return `<article class="${card ? 'grid content-start gap-3' : 'border-t border-line py-5'}">
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 ${card ? '' : 'mb-3'}">
             <h3 class="font-bold">${name(ev)}</h3>
             <span class="text-sm text-mute">${when}${when ? ', ' : ''}${kind}</span>
-            <span class="${card ? 'w-full' : 'ml-auto'} flex gap-3 text-sm">
+            <span class="${card ? 'w-full' : 'w-full sm:ml-auto sm:w-auto'} flex gap-3 text-sm">
               <button type="button" class="cursor-pointer font-semibold underline decoration-line underline-offset-4 hover:decoration-ink" data-copy-tag="${ev.id}">${t('copyTag')}</button>
               <button type="button" class="cursor-pointer font-semibold underline decoration-line underline-offset-4 hover:decoration-ink" data-copy-tw="${ev.id}">${t('copyTw')}</button>
             </span>
@@ -281,7 +290,8 @@
   $('#gallery-list').addEventListener('click', (e) => {
     const tag = e.target.closest('[data-copy-tag]');
     const tw = e.target.closest('[data-copy-tw]');
-    if (tag) copy(`<sale-bar ${attrString(sampleAttrs(tag.dataset.copyTag, true))}></sale-bar>`, tag);
+    const look = state.variant === 'bar' ? {} : { variant: state.variant };
+    if (tag) copy(`<sale-bar ${attrString({ ...sampleAttrs(tag.dataset.copyTag, true), ...look })}></sale-bar>`, tag);
     if (tw) {
       const a = sampleAttrs(tw.dataset.copyTw, true);
       copy(SB.toHTML({ ...a, lang, variant: state.variant }), tw);
@@ -317,7 +327,7 @@
     const until = f.get('until');
     if (until) a.until = until;
     if (f.get('countdown')) a.countdown = f.get('countdown');
-    if (f.get('variant') === 'card') a.variant = 'card';
+    if (f.get('variant') !== 'bar') a.variant = f.get('variant');
     if (!f.get('effects')) a.effects = 'off';
     return a;
   }
@@ -326,10 +336,10 @@
     const a = configAttrs();
     const preview = $('#config-preview');
     const el = document.createElement('sale-bar');
-    for (const [k, v] of Object.entries({ ...a, dismissible: 'false', ...(a.variant === 'card' ? { position: 'inline' } : {}) })) el.setAttribute(k, v);
-    preview.className = a.variant === 'card'
-      ? 'grid min-h-40 place-items-center overflow-hidden rounded-2xl border border-line bg-[repeating-linear-gradient(135deg,#fff_0_10px,#f6f7f5_10px_20px)] p-8'
-      : 'grid min-h-40 content-start overflow-hidden rounded-2xl border border-line bg-[repeating-linear-gradient(135deg,#fff_0_10px,#f6f7f5_10px_20px)]';
+    const floating = ['card', 'pill', 'banner'].includes(a.variant);
+    for (const [k, v] of Object.entries({ ...a, dismissible: 'false', ...(floating ? { position: 'inline' } : {}) })) el.setAttribute(k, v);
+    const pad = { card: 'place-items-center p-8', pill: 'place-items-center p-8', banner: 'content-center p-5' }[a.variant] || 'content-start';
+    preview.className = `grid min-h-40 overflow-hidden rounded-2xl border border-line bg-[repeating-linear-gradient(135deg,#fff_0_10px,#f6f7f5_10px_20px)] ${pad}`;
     preview.replaceChildren(el);
 
     const code = $('#config-code');

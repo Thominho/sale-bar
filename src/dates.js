@@ -69,6 +69,16 @@ export function adventWeek(date) {
 export const mothersDay = (year) => nthWeekday(year, 5, 0, 2);
 export const fathersDay = (year) => nthWeekday(year, 6, 0, 3);
 
+// Čínský (lunární) nový rok – astronomický výpočet je složitý, proto tabulka.
+const LUNAR = {
+  2025: [1, 29], 2026: [2, 17], 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3],
+  2031: [1, 23], 2032: [2, 11], 2033: [1, 31], 2034: [2, 19], 2035: [2, 8], 2036: [1, 28],
+};
+export function lunarNewYear(year) {
+  const v = LUNAR[year];
+  return v ? d(year, v[0], v[1]) : null;
+}
+
 export function lastDayOfMonth(year, month) {
   return new Date(year, month, 0);
 }

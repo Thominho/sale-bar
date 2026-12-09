@@ -8,7 +8,7 @@
 # sale-bar
 
 **Sezónní akční lišty pro jakýkoli web.**<br>
-Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den matek a dalších 24 akcí, vždy ve správné dny a s vlastními SVG obrázky.
+Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den matek a dalších 37 akcí, vždy ve správné dny a s vlastními SVG obrázky.
 
 [**Živé demo**](https://thominho.github.io/sale-bar/) &nbsp;|&nbsp; [Instalace](#rychlý-start) &nbsp;|&nbsp; [Všechny akce](#akce)
 
@@ -22,20 +22,21 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 
 ## Co umí
 
-- **28 akcí s daty na každý rok.** Velikonoce, Black Friday, Den matek i advent se každý rok posouvají. sale-bar si je spočítá sám.
+- **41 akcí s daty na každý rok.** Velikonoce, Black Friday, Den matek, masopust i advent se každý rok posouvají. sale-bar si je spočítá sám.
 - **`event="auto"` vybere dnešní akci.** Značku vložíte na web jednou a lišta se sama přepíná z novoročního výprodeje na Valentýna, Velikonoce, léto, Halloween, Black Friday a Vánoce. Když se dvě akce překrývají, vyhraje ta kratší, takže Valentýn má přednost před zimním výprodejem.
 - **Ručně kreslené SVG ke každé akci:** stromeček a dárky na Vánoce, kraslice a pomlázka na Velikonoce, Mikuláš s čertem a andělem, karafiát ke Dni žen. K tomu jemné efekty: sníh, srdíčka, okvětní lístky, padající listí, konfety, ohňostroj.
 - **Funguje na každém webu:** WordPress, Shoptet, Shopify, Winter CMS, Laravel, čisté HTML. Lišta žije ve Shadow DOM, takže ji styly webu nerozbijí a ona nerozbije web.
 - **Uvnitř je Tailwind CSS.** Každou lištu lze vyexportovat i jako čisté HTML s třídami Tailwind CSS v4 pro weby, které Tailwind používají.
-- **Všechno, co akce potřebuje:** štítek se slevou, slevový kód, který se kliknutím zkopíruje, odpočet v posledních dnech, zavírání, které si lišta pamatuje, lišta přes celou šířku nebo plovoucí karta.
-- Česky i anglicky, respektuje `prefers-reduced-motion`, ovladatelná klávesnicí, bez závislostí. Jeden soubor o velikosti zhruba 43 kB po kompresi gzip, včetně všech 28 ilustrací.
+- **Všechno, co akce potřebuje:** štítek se slevou, slevový kód, který se kliknutím zkopíruje, odpočet v posledních dnech, zavírání, které si lišta pamatuje.
+- **Šest podob:** lišta přes celou šířku, tenký textový proužek, běžící text, velký banner do stránky, plovoucí karta a plovoucí pilulka.
+- Česky i anglicky, respektuje `prefers-reduced-motion`, ovladatelná klávesnicí, bez závislostí. Jeden soubor o velikosti zhruba 64 kB po kompresi gzip, včetně všech 41 ilustrací.
 
 ## Rychlý start
 
 Jednou přidejte skript a lištu vložte tam, kde se má zobrazit, obvykle hned za `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/akce"></sale-bar>
 ```
@@ -51,7 +52,7 @@ Jen jedna akce s vlastní nabídkou:
 Jako ES modul:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.esm.js';
 ```
 
 Všechny možnosti si vyzkoušíte v [konfigurátoru na demo stránce](https://thominho.github.io/sale-bar/#configure).
@@ -64,22 +65,31 @@ Data pro rok 2026. V režimu `auto` se akce označené *po zapnutí* zobrazí, j
 | --- | --- | --- | --- | --- |
 | `novy-rok` | Novoroční výprodej | 1.–15. 1. | | ano |
 | `zimni-vyprodej` | Zimní výprodej | 16. 1. – 28. 2. | do konce února | ano |
+| `cinsky-novy-rok` | Čínský nový rok | 10.–20. 2. | týden před lunárním novým rokem až 3 dny po něm (data do roku 2036) | po zapnutí |
+| `masopust` | Masopust | 12.–17. 2. | od tučného čtvrtka do masopustního úterý, posouvá se s Velikonocemi | po zapnutí |
 | `valentyn` | Valentýn | 1.–14. 2. | | ano |
 | `mdz` | Mezinárodní den žen | 1.–8. 3. | | ano |
+| `sv-patrik` | Den svatého Patrika | 15.–17. 3. | | po zapnutí |
 | `jaro` | Jarní slevy | 20. 3. – 30. 4. | | ano |
+| `den-ucitelu` | Den učitelů | 24.–28. 3. | do 28. března, narozenin Komenského | po zapnutí |
 | `velikonoce` | Velikonoce | 26. 3. – 6. 4. | 10 dní před Velikonoční nedělí až do pondělí | ano |
+| `april` | Apríl | 1. 4. | odpočet do půlnoci | po zapnutí |
+| `den-zeme` | Den Země | 18.–22. 4. | | po zapnutí |
 | `carodejnice` | Pálení čarodějnic | 24.–30. 4. | | po zapnutí |
 | `den-matek` | Den matek | 3.–10. 5. | týden před druhou květnovou nedělí | ano |
 | `den-deti` | Den dětí | 25. 5. – 1. 6. | | ano |
 | `den-otcu` | Den otců | 14.–21. 6. | týden před třetí červnovou nedělí | ano |
 | `leto` | Letní výprodej | 21. 6. – 15. 8. | | ano |
+| `den-piva` | Mezinárodní den piva | 1.–7. 8. | týden do 1. srpnového pátku | po zapnutí |
 | `skola` | Zpátky do školy | 16. 8. – 7. 9. | | ano |
 | `podzim` | Podzimní slevy | 22. 9. – 25. 10. | | ano |
+| `den-zvirat` | Světový den zvířat | 28. 9. – 4. 10. | | po zapnutí |
 | `halloween` | Halloween | 24.–31. 10. | | ano |
 | `singles-day` | Den nezadaných 11. 11. | 8.–11. 11. | | ano |
 | `svaty-martin` | Svatý Martin | 8.–11. 11. | | po zapnutí |
 | `black-friday` | Black Friday | 20.–29. 11. | týden před Black Friday až do neděle | ano |
 | `cyber-monday` | Cyber Monday | 30. 11. | pondělí po Black Friday | ano |
+| `giving-tuesday` | Giving Tuesday | 1. 12. | úterý po Cyber Monday | po zapnutí |
 | `advent` | Advent | 29. 11. – 23. 12. | od 1. adventní neděle, svíčky přibývají po týdnech | po zapnutí |
 | `mikulas` | Mikuláš | 3.–6. 12. | | ano |
 | `doruceni-do-vanoc` | Doručení do Vánoc | 1.–18. 12. | poslední den objednávek nastavte přes `until` | po zapnutí |
@@ -90,6 +100,10 @@ Data pro rok 2026. V režimu `auto` se akce označené *po zapnutí* zobrazí, j
 | `doprava-zdarma` | Doprava zdarma | kdykoli | | ručně |
 | `flash-sale` | Bleskový výprodej | kdykoli | s `until` ukazuje odpočet | ručně |
 | `vyroci` | Narozeniny obchodu | kdykoli | | ručně |
+| `novinky` | Novinky | kdykoli | | ručně |
+| `darkove-poukazy` | Dárkové poukazy | kdykoli | | ručně |
+| `otevreni` | Otevření prodejny | kdykoli | | ručně |
+| `soutez` | Soutěž | kdykoli | | ručně |
 
 ## Atributy
 
@@ -105,8 +119,8 @@ Data pro rok 2026. V režimu `auto` se akce označené *po zapnutí* zobrazí, j
 | `code` | slevový kód. Kliknutím se zkopíruje. | |
 | `from`, `until` | vlastní data: `2026-11-20`, `11-20` (každý rok), `2026-11-30T23:00` | data akce |
 | `countdown` | `auto` ukazuje odpočet posledních 7 dní, `on`, `off` | `auto` |
-| `variant` | `bar` (lišta) nebo `card` (karta) | `bar` |
-| `position` | lišta: `top` (přilepená nahoře) nebo `bottom` (pevně dole). Karta: `bottom-left`, `bottom-right` nebo `inline`. | v toku stránky, karta vlevo dole |
+| `variant` | `bar`, `strip`, `ticker`, `banner`, `card` nebo `pill`, viz [Podoby](#podoby) | `bar` |
+| `position` | lišta, proužek, běžící text: `top` (přilepená nahoře) nebo `bottom` (pevně dole). Karta: `bottom-left`, `bottom-right` nebo `inline`. Pilulka: `top`, `bottom-left`, `bottom-right` nebo `inline`. | v toku stránky, karta vlevo dole, pilulka dole uprostřed |
 | `lang` | `cs` nebo `en` | podle `<html lang>` |
 | `dismissible` | `false` skryje zavírací tlačítko | `true` |
 | `dismiss-key` | změnou hodnoty lištu znovu ukážete i těm, kdo ji zavřeli | |
@@ -143,13 +157,26 @@ SaleBar.configure({
 });
 ```
 
-## Karta místo lišty
+## Podoby
+
+<img src="https://raw.githubusercontent.com/Thominho/sale-bar/main/assets/looks-cs.png" alt="Šest podob: lišta, proužek, běžící text, banner, karta a pilulka" width="100%">
+
+| `variant` | Co to je | Kam se hodí |
+| --- | --- | --- |
+| `bar` | Lišta přes celou šířku s obrázky po stranách. Výchozí podoba. | nahoru na stránku |
+| `strip` | Jeden tenký řádek textu bez obrázků. Pro weby, které chtějí zůstat tiché. | nahoru na stránku |
+| `ticker` | Text běží přes obrazovku a pod myší se zastaví. Při omezení pohybu stojí. | nahoru na stránku |
+| `banner` | Velký banner se scénou na úvodní stránku nebo do kategorie. V úzkém sloupci se poskládá pod sebe. | kamkoli do obsahu |
+| `card` | Plovoucí karta s větší scénou. | do rohu obrazovky |
+| `pill` | Malá plovoucí pilulka s ikonou, textem a tlačítkem. | dolů doprostřed obrazovky |
 
 ```html
+<sale-bar event="auto" variant="ticker" href="/akce" position="top"></sale-bar>
+<sale-bar event="auto" variant="banner" href="/akce"></sale-bar>
 <sale-bar event="auto" variant="card" position="bottom-right" href="/akce"></sale-bar>
 ```
 
-Karta plave v rohu obrazovky a má větší obrázek. S `position="inline"` ji vložíte do vlastního rozvržení.
+Karta a pilulka plavou nad stránkou. S `position="inline"` je vložíte do vlastního rozvržení. Banner se řídí šířkou svého rodiče, takže funguje i v postranním sloupci. Zaoblení rohů nastavíte přes `--sale-bar-radius`.
 
 ## Čisté HTML pro weby s Tailwindem
 
@@ -188,6 +215,7 @@ sale-bar {
   --sale-bar-font: "Inter", sans-serif;   /* jinak lišta přebírá písmo webu */
 }
 sale-bar::part(bar) { border-bottom: 1px solid rgb(0 0 0 / .1); }
+sale-bar::part(banner) { box-shadow: 0 1px 0 rgb(0 0 0 / .08); }
 ```
 
 Aby stránka při načítání skriptu neposkočila, vyhraďte místo: `sale-bar:not(:defined) { display: block; min-height: 56px; }`.

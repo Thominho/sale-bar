@@ -5,6 +5,7 @@
 
 :host {
   display: block;
+  min-width: 0;
   font-family: var(--sale-bar-font, inherit);
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
@@ -37,4 +38,36 @@
 :host([variant="card"][position="inline"]) {
   position: relative;
   inset: auto;
+}
+:host([variant="pill"]) {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 1rem;
+  margin-inline: auto;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  z-index: 2147482000;
+}
+:host([variant="pill"][position="top"]) {
+  position: fixed;
+  top: 1rem;
+  bottom: auto;
+}
+:host([variant="pill"][position="bottom-left"]) {
+  left: 1rem;
+  right: auto;
+  margin: 0;
+}
+:host([variant="pill"][position="bottom-right"]) {
+  left: auto;
+  right: 1rem;
+  margin: 0;
+}
+:host([variant="pill"][position="inline"]) {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
 }

@@ -2,6 +2,8 @@ import { EVENTS, DEFAULTS, byId } from './events.js';
 import ART from './art/index.js';
 import { parseDate, endOfDay, formatDay, formatRemaining } from './dates.js';
 
+const VARIANTS = ['bar', 'card', 'strip', 'ticker', 'banner', 'pill'];
+
 const config = { lang: null, events: {} };
 
 // Globální nastavení: SaleBar.configure({ lang: 'cs', events: { 'black-friday': { title, code, until, … } } })
@@ -25,10 +27,12 @@ const FAR_FUTURE = new Date(8.64e15);
 export function rangeOf(ev, year, ov = {}) {
   let start = null;
   let end = null;
-  if (ev.range) {
-    const [s, e] = ev.range(year);
-    start = s;
-    end = endOfDay(e);
+  const r = ev.range && ev.range(year);
+  if (r) {
+    start = r[0];
+    end = endOfDay(r[1]);
+  } else if (ev.range && !ov.from && !ov.until) {
+    return null; // akce v tomto roce nemá datum (např. mimo tabulku)
   }
   if (ov.from) start = parseDate(ov.from, year);
   if (ov.until) end = parseDate(ov.until, year, true);
@@ -122,7 +126,7 @@ export function buildModel(opts) {
     id: ev.id,
     ev,
     lang,
-    variant: opts.variant === 'card' ? 'card' : 'bar',
+    variant: VARIANTS.includes(opts.variant) ? opts.variant : 'bar',
     colors: { ...ev.colors, ...(ov.colors || {}) },
     titleClass: ev.titleClass || '',
     title: ov.heading || ov.title || opts.title || pick(ev.title, lang),

@@ -1,7 +1,7 @@
 {
   "name": "sale-bar",
-  "version": "0.1.1",
-  "description": "Seasonal sale bars for any website: Black Friday, Christmas, Easter, Valentine's Day and 24 more events in one web component, with SVG art and Tailwind CSS inside.",
+  "version": "0.2.0",
+  "description": "Seasonal sale bars for any website: Black Friday, Christmas, Easter, Valentine's Day and 37 more events in one web component, in six looks, with SVG art and Tailwind CSS inside.",
   "keywords": [
     "announcement-bar",
     "sale-banner",
@@ -16,7 +16,8 @@
     "ecommerce",
     "banner",
     "svg",
-    "holiday"
+    "holiday",
+    "ticker"
   ],
   "homepage": "https://thominho.github.io/sale-bar/",
   "repository": {

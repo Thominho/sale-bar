@@ -8,7 +8,7 @@
 # sale-bar
 
 **Seasonal sale bars for any website.**<br>
-One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day and 24 more events, on the right dates, each with its own SVG art.
+One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day and 37 more events, on the right dates, each with its own SVG art.
 
 [**Live demo**](https://thominho.github.io/sale-bar/) &nbsp;|&nbsp; [Install](#quick-start) &nbsp;|&nbsp; [All events](#events)
 
@@ -22,20 +22,21 @@ One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day an
 
 ## Features
 
-- **28 events, dates for every year.** Easter, Black Friday, Mother's Day and Advent move every year. sale-bar calculates them, you don't have to.
+- **41 events, dates for every year.** Easter, Black Friday, Mother's Day, Shrovetide and Advent move every year. sale-bar calculates them, you don't have to.
 - **`event="auto"` picks today's event.** Put the tag on your site once and it switches from the New Year sale to Valentine's Day, Easter, summer, Halloween, Black Friday and Christmas by itself. When two events overlap, the shorter one wins, so Valentine's Day beats the winter sale.
 - **Hand-made SVG art for each event:** a tree and presents for Christmas, painted eggs and a willow whip for Easter, a carved pumpkin for Halloween. Light effects to match: snow, hearts, petals, falling leaves, confetti, fireworks.
 - **Works on any website:** WordPress, Shopify, Winter CMS, Laravel, plain HTML. The bar lives in Shadow DOM, so your CSS can't break it and its CSS can't break your site.
 - **Tailwind CSS inside.** Every bar can also be exported as plain HTML with Tailwind CSS v4 classes for sites that use Tailwind.
-- **Everything a sale needs:** discount badge, coupon code that copies on click, countdown for the last days, a close button that remembers, a full-width bar or a floating card.
-- Czech and English texts, respects `prefers-reduced-motion`, keyboard friendly, no dependencies. One file of about 43 kB gzipped, all 28 illustrations included.
+- **Everything a sale needs:** discount badge, coupon code that copies on click, countdown for the last days, a close button that remembers.
+- **Six looks:** a full-width bar, a thin text strip, a scrolling ticker, a big banner for your page, a floating card and a floating pill.
+- Czech and English texts, respects `prefers-reduced-motion`, keyboard friendly, no dependencies. One file of about 64 kB gzipped, all 41 illustrations included.
 
 ## Quick start
 
 Add the script once and place the bar where it should appear, usually right after `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/sale"></sale-bar>
 ```
@@ -51,7 +52,7 @@ Only one event, with your own offer:
 As an ES module:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.2.0/dist/sale-bar.esm.js';
 ```
 
 Try every option in the [configurator on the demo page](https://thominho.github.io/sale-bar/#configure).
@@ -64,22 +65,31 @@ Dates for 2026. In `auto` mode the events marked *opt-in* show only when you lis
 | --- | --- | --- | --- | --- |
 | `novy-rok` | New Year sale | 1–15 Jan | | yes |
 | `zimni-vyprodej` | Winter sale | 16 Jan – 28 Feb | until the end of February | yes |
+| `cinsky-novy-rok` | Lunar New Year | 10–20 Feb | week before Lunar New Year to 3 days after (dates up to 2036) | opt-in |
+| `masopust` | Shrovetide carnival | 12–17 Feb | Fat Thursday to Shrove Tuesday, moves with Easter | opt-in |
 | `valentyn` | Valentine's Day | 1–14 Feb | | yes |
 | `mdz` | International Women's Day | 1–8 Mar | | yes |
+| `sv-patrik` | St. Patrick's Day | 15–17 Mar | | opt-in |
 | `jaro` | Spring sale | 20 Mar – 30 Apr | | yes |
+| `den-ucitelu` | Teachers' Day (Czech) | 24–28 Mar | up to 28 March, Comenius' birthday | opt-in |
 | `velikonoce` | Easter | 26 Mar – 6 Apr | 10 days before Easter Sunday to Easter Monday | yes |
+| `april` | April Fools' Day | 1 Apr | counts down to midnight | opt-in |
+| `den-zeme` | Earth Day | 18–22 Apr | | opt-in |
 | `carodejnice` | Walpurgis Night | 24–30 Apr | | opt-in |
 | `den-matek` | Mother's Day | 3–10 May | week before the 2nd Sunday of May | yes |
 | `den-deti` | Children's Day | 25 May – 1 Jun | | yes |
 | `den-otcu` | Father's Day | 14–21 Jun | week before the 3rd Sunday of June | yes |
 | `leto` | Summer sale | 21 Jun – 15 Aug | | yes |
+| `den-piva` | International Beer Day | 1–7 Aug | week up to the 1st Friday of August | opt-in |
 | `skola` | Back to school | 16 Aug – 7 Sep | | yes |
 | `podzim` | Autumn sale | 22 Sep – 25 Oct | | yes |
+| `den-zvirat` | World Animal Day | 28 Sep – 4 Oct | | opt-in |
 | `halloween` | Halloween | 24–31 Oct | | yes |
 | `singles-day` | Singles' Day 11.11 | 8–11 Nov | | yes |
 | `svaty-martin` | St. Martin's Day | 8–11 Nov | | opt-in |
 | `black-friday` | Black Friday | 20–29 Nov | week before Black Friday to the Sunday after | yes |
 | `cyber-monday` | Cyber Monday | 30 Nov | Monday after Black Friday | yes |
+| `giving-tuesday` | Giving Tuesday | 1 Dec | Tuesday after Cyber Monday | opt-in |
 | `advent` | Advent | 29 Nov – 23 Dec | from the 1st Sunday of Advent, candles light up week by week | opt-in |
 | `mikulas` | St. Nicholas Day | 3–6 Dec | | yes |
 | `doruceni-do-vanoc` | Delivered by Christmas | 1–18 Dec | set your own last order day with `until` | opt-in |
@@ -90,6 +100,10 @@ Dates for 2026. In `auto` mode the events marked *opt-in* show only when you lis
 | `doprava-zdarma` | Free shipping | any time | | manual |
 | `flash-sale` | Flash sale | any time | shows a countdown when `until` is set | manual |
 | `vyroci` | Store birthday | any time | | manual |
+| `novinky` | New arrivals | any time | | manual |
+| `darkove-poukazy` | Gift cards | any time | | manual |
+| `otevreni` | Grand opening | any time | | manual |
+| `soutez` | Giveaway | any time | | manual |
 
 The ids are Czech because the project started for Czech shops. `SaleBar.events` lists them all with English names.
 
@@ -107,8 +121,8 @@ The ids are Czech because the project started for Czech shops. `SaleBar.events` 
 | `code` | coupon code. A click copies it. | |
 | `from`, `until` | your own dates: `2026-11-20`, `11-20` (every year), `2026-11-30T23:00` | the event's dates |
 | `countdown` | `auto` shows it in the last 7 days, `on`, `off` | `auto` |
-| `variant` | `bar` or `card` | `bar` |
-| `position` | bar: `top` (sticky) or `bottom` (fixed). Card: `bottom-left`, `bottom-right` or `inline`. | in the page flow, card bottom-left |
+| `variant` | `bar`, `strip`, `ticker`, `banner`, `card` or `pill`, see [Looks](#looks) | `bar` |
+| `position` | bar, strip, ticker: `top` (sticky) or `bottom` (fixed). Card: `bottom-left`, `bottom-right` or `inline`. Pill: `top`, `bottom-left`, `bottom-right` or `inline`. | in the page flow, card bottom-left, pill bottom centre |
 | `lang` | `cs` or `en` | taken from `<html lang>` |
 | `dismissible` | `false` removes the close button | `true` |
 | `dismiss-key` | change the value to show a bar again to people who closed it | |
@@ -146,13 +160,26 @@ SaleBar.configure({
 });
 ```
 
-## Card instead of a bar
+## Looks
+
+<img src="https://raw.githubusercontent.com/Thominho/sale-bar/main/assets/looks.png" alt="The six looks: bar, strip, ticker, banner, card and pill" width="100%">
+
+| `variant` | What it is | Where it goes |
+| --- | --- | --- |
+| `bar` | Full-width bar with art on both sides. The default. | top of the page |
+| `strip` | One thin line of text, no art. For sites that want to stay quiet. | top of the page |
+| `ticker` | The message runs across the screen and stops under the mouse. Static when reduced motion is on. | top of the page |
+| `banner` | Big banner with the scene, for the home page or a category. Turns into a stacked layout in narrow columns. | anywhere in your content |
+| `card` | Floating card with a bigger scene. | bottom corner of the screen |
+| `pill` | Small floating pill with the icon, the text and a button. | bottom centre of the screen |
 
 ```html
+<sale-bar event="auto" variant="ticker" href="/sale" position="top"></sale-bar>
+<sale-bar event="auto" variant="banner" href="/sale"></sale-bar>
 <sale-bar event="auto" variant="card" position="bottom-right" href="/sale"></sale-bar>
 ```
 
-The card floats in the corner of the screen with a bigger illustration. Use `position="inline"` to put it in your own layout.
+The card and the pill float over the page. Use `position="inline"` to put them in your own layout. The banner follows the width of its container, so it works in a sidebar too. Its corners: `--sale-bar-radius`.
 
 ## Plain HTML for Tailwind sites
 
@@ -191,6 +218,7 @@ sale-bar {
   --sale-bar-font: "Inter", sans-serif;   /* the bar uses your site's font by default */
 }
 sale-bar::part(bar) { border-bottom: 1px solid rgb(0 0 0 / .1); }
+sale-bar::part(banner) { box-shadow: 0 1px 0 rgb(0 0 0 / .08); }
 ```
 
 To avoid a jump while the script loads, reserve the space: `sale-bar:not(:defined) { display: block; min-height: 56px; }`.
@@ -219,7 +247,7 @@ src/
   events.js      event definitions: dates, texts, colours, effects
   dates.js       Easter, Black Friday, Advent and other calculations
   art/           SVG art, one file per event
-  render.js      HTML of the bar and the card (Tailwind classes)
+  render.js      HTML of all six looks (Tailwind classes)
   element.js     the <sale-bar> web component
   styles.css     Tailwind entry for the component's Shadow DOM
 docs/            demo page, published on GitHub Pages

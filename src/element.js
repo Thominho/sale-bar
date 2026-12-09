@@ -45,10 +45,15 @@ export class SaleBarElement extends HTMLElement {
 
   connectedCallback() {
     this.update();
+    if (typeof ResizeObserver !== 'undefined') {
+      this._ro ??= new ResizeObserver(() => { if (this._model?.variant === 'ticker') this._measureTicker(); });
+      this._ro.observe(this);
+    }
   }
 
   disconnectedCallback() {
     clearTimeout(this._timer);
+    this._ro?.disconnect();
   }
 
   attributeChangedCallback() {
@@ -137,6 +142,7 @@ export class SaleBarElement extends HTMLElement {
     if (key !== this._key) {
       this._key = key;
       this.shadowRoot.innerHTML = render(m, { reduced });
+      if (m.variant === 'ticker') this._measureTicker();
     }
     this.hidden = false;
     this.setAttribute('data-event', m.id);
@@ -145,6 +151,20 @@ export class SaleBarElement extends HTMLElement {
       this._emit('sale-bar:show', { event: m.id });
     }
     this._tick(m);
+  }
+
+  // Rychlost běžícího textu podle skutečné šířky (≈ 45 px za sekundu).
+  // Skupina musí být aspoň tak široká jako lišta, jinak by na konci smyčky zůstala mezera.
+  _measureTicker() {
+    const track = this.shadowRoot.querySelector('[data-track]');
+    const [a, b] = track ? track.children : [];
+    const need = track?.parentElement.offsetWidth;
+    if (!a || !b || !need) return;
+    for (let i = 0; a.offsetWidth < need && i < 60; i++) {
+      a.append(a.lastElementChild.cloneNode(true));
+      b.append(b.lastElementChild.cloneNode(true));
+    }
+    track.style.setProperty('--sb-dur', `${Math.max(20, Math.round(a.offsetWidth / 45))}s`);
   }
 
   _tick(m) {
@@ -192,7 +212,7 @@ export class SaleBarElement extends HTMLElement {
       this._hide();
     };
     if (!box || reducedMotion() || document.hidden) return done();
-    const anim = m.variant === 'card'
+    const anim = m.variant === 'card' || m.variant === 'pill'
       ? box.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(8px)' }], { duration: 200, easing: 'ease-in' })
       : this.animate([{ height: `${this.offsetHeight}px` }, { height: '0px' }], { duration: 260, easing: 'cubic-bezier(.4,0,.2,1)' });
     this.style.overflow = 'hidden';

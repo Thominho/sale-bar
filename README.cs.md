@@ -15,7 +15,6 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 [![Licence MIT](https://img.shields.io/github/license/Thominho/sale-bar?color=1c2024)](https://github.com/Thominho/sale-bar/blob/main/LICENSE)
 [![Velikost](https://img.shields.io/github/size/Thominho/sale-bar/dist/sale-bar.js?label=sale-bar.js&color=1c2024)](https://github.com/Thominho/sale-bar/blob/main/dist/sale-bar.js)
 [![Bez závislostí](https://img.shields.io/badge/z%C3%A1vislosti-%C5%BE%C3%A1dn%C3%A9-1c2024)](https://github.com/Thominho/sale-bar/blob/main/package.json)
-[![npm](https://img.shields.io/npm/v/sale-bar?color=1c2024)](https://www.npmjs.com/package/sale-bar)
 [![jsDelivr](https://data.jsdelivr.com/v1/package/gh/Thominho/sale-bar/badge)](https://www.jsdelivr.com/package/gh/Thominho/sale-bar)
 [![Hvězdy na GitHubu](https://img.shields.io/github/stars/Thominho/sale-bar?color=1c2024)](https://github.com/Thominho/sale-bar/stargazers)
 
@@ -49,18 +48,7 @@ Jen jedna akce s vlastní nabídkou:
 <sale-bar event="black-friday" discount="50" code="BF50" href="/akce"></sale-bar>
 ```
 
-### npm
-
-```bash
-npm install sale-bar
-```
-
-```js
-import 'sale-bar';               // zaregistruje <sale-bar>
-import SaleBar from 'sale-bar';  // JavaScript API, včetně typů pro TypeScript
-```
-
-Nebo jako ES modul rovnou z CDN:
+Jako ES modul:
 
 ```js
 import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.esm.js';

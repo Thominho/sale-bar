@@ -15,7 +15,6 @@ One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day an
 [![MIT licence](https://img.shields.io/github/license/Thominho/sale-bar?color=1c2024)](https://github.com/Thominho/sale-bar/blob/main/LICENSE)
 [![File size](https://img.shields.io/github/size/Thominho/sale-bar/dist/sale-bar.js?label=sale-bar.js&color=1c2024)](https://github.com/Thominho/sale-bar/blob/main/dist/sale-bar.js)
 [![No dependencies](https://img.shields.io/badge/dependencies-none-1c2024)](https://github.com/Thominho/sale-bar/blob/main/package.json)
-[![npm](https://img.shields.io/npm/v/sale-bar?color=1c2024)](https://www.npmjs.com/package/sale-bar)
 [![jsDelivr](https://data.jsdelivr.com/v1/package/gh/Thominho/sale-bar/badge)](https://www.jsdelivr.com/package/gh/Thominho/sale-bar)
 [![GitHub stars](https://img.shields.io/github/stars/Thominho/sale-bar?color=1c2024)](https://github.com/Thominho/sale-bar/stargazers)
 
@@ -49,18 +48,7 @@ Only one event, with your own offer:
 <sale-bar event="black-friday" discount="50" code="BF50" href="/sale"></sale-bar>
 ```
 
-### npm
-
-```bash
-npm install sale-bar
-```
-
-```js
-import 'sale-bar';               // registers <sale-bar>
-import SaleBar from 'sale-bar';  // the JavaScript API, TypeScript types included
-```
-
-Or as an ES module straight from the CDN:
+As an ES module:
 
 ```js
 import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.1.1/dist/sale-bar.esm.js';

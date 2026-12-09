@@ -29,6 +29,7 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 - **Uvnitř je Tailwind CSS.** Každou lištu lze vyexportovat i jako čisté HTML s třídami Tailwind CSS v4 pro weby, které Tailwind používají.
 - **Všechno, co akce potřebuje:** štítek se slevou, slevový kód, který se kliknutím zkopíruje, odpočet v posledních dnech, zavírání, které si lišta pamatuje.
 - **Šest podob:** lišta přes celou šířku, tenký textový proužek, běžící text, velký banner do stránky, plovoucí karta a plovoucí pilulka.
+- **Na mobilu nezabere moc místa.** Lišta i proužek mají vždy nejvýš dva řádky: nadpis a pod ním kód nebo text. Na telefonu se tlačítko schová a odkazem je celá lišta.
 - Česky i anglicky, respektuje `prefers-reduced-motion`, ovladatelná klávesnicí, bez závislostí. Zhruba 20 kB po kompresi gzip. Kresby se stahují jen pro akci, která se zrovna ukazuje, další 1–2 kB.
 
 ## Rychlý start
@@ -36,7 +37,7 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 Jednou přidejte skript a lištu vložte tam, kde se má zobrazit, obvykle hned za `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.1/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.0/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/akce"></sale-bar>
 ```
@@ -52,7 +53,7 @@ Jen jedna akce s vlastní nabídkou:
 Jako ES modul:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.3.1/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.0/dist/sale-bar.esm.js';
 ```
 
 Všechny možnosti si vyzkoušíte v [konfigurátoru na demo stránce](https://thominho.github.io/sale-bar/#configure).

@@ -31,17 +31,17 @@ function badge(m) {
     : '';
 }
 
-function codeChip(m, interactive) {
+function codeChip(m, interactive, size = 'gap-1.5 px-2 py-[0.3rem] text-[0.8125rem]', extra = '') {
   if (!m.code) return '';
-  const inner = `<span class="text-(--sb-muted)">${esc(m.labels.code)}</span><span data-code-label class="font-bold tracking-wider">${esc(m.code)}</span>`;
-  const cls = 'inline-flex items-center gap-1.5 rounded-md border border-dashed border-current/50 px-2 py-[0.3rem] text-[0.8125rem] leading-none whitespace-nowrap';
+  const inner = `<span class="text-(--sb-muted)">${esc(m.labels.code)}</span><span data-code-label class="font-bold tracking-wider text-(--sb-fg)">${esc(m.code)}</span>`;
+  const cls = `inline-flex items-center rounded-md border border-dashed border-current/50 leading-none whitespace-nowrap ${size} ${extra}`;
   if (!interactive) return `<span class="${cls} select-all">${inner}</span>`;
   return `<button type="button" data-copy="${esc(m.code)}" class="${cls} cursor-copy transition-colors hover:border-current hover:bg-current/10 ${FOCUS}" aria-label="${esc(m.labels.code)} ${esc(m.code)}">${inner}<svg class="size-3 opacity-70" viewBox="0 0 12 12" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8.5 1.5h-6a1 1 0 0 0-1 1v6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>`;
 }
 
-function countdown(m, interactive) {
+function countdown(m, interactive, extra = '') {
   if (!m.showCountdown || !interactive) return '';
-  return `<span class="text-[0.8125rem] whitespace-nowrap text-(--sb-muted)">${esc(m.countdownLabel)} <span data-countdown class="font-semibold text-(--sb-fg) tabular-nums">${esc(m.remainingText)}</span></span>`;
+  return `<span class="text-[0.8125rem] whitespace-nowrap text-(--sb-muted) ${extra}">${esc(m.countdownLabel)} <span data-countdown class="font-semibold text-(--sb-fg) tabular-nums">${esc(m.remainingText)}</span></span>`;
 }
 
 function cta(m, cls) {
@@ -49,13 +49,10 @@ function cta(m, cls) {
   return `<a href="${esc(safeHref(m.href))}" data-cta class="${cls} bg-(--sb-accent) font-semibold whitespace-nowrap text-(--sb-accent-fg) no-underline transition-[filter] hover:brightness-110 ${FOCUS}">${esc(m.cta)}</a>`;
 }
 
-const chevron = (cls) => `<svg class="${cls}" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-// Tlačítko, které se v úzkém místě zmenší na kolečko se šipkou (text zůstane pro čtečky).
-// Třídy musí být v kódu napsané celé, jinak je Tailwind nenajde.
-function ctaCompact(m, { box, label, icon }) {
+// Na mobilu je odkazem celá lišta, tlačítko by jen bralo místo. Kód a křížek leží nad touto plochou.
+function tapArea(m, cls) {
   if (!m.href) return '';
-  return `<a href="${esc(safeHref(m.href))}" data-cta class="inline-flex shrink-0 items-center justify-center rounded-full bg-(--sb-accent) font-semibold whitespace-nowrap text-(--sb-accent-fg) no-underline transition-[filter] hover:brightness-110 ${FOCUS} ${box}"><span class="${label}">${esc(m.cta)}</span>${chevron(`size-4 ${icon}`)}</a>`;
+  return `<a href="${esc(safeHref(m.href))}" data-cta class="absolute inset-0 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current ${cls}"><span class="sr-only">${esc(m.cta)}</span></a>`;
 }
 
 const closeIcon = '<svg class="size-4" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>';
@@ -63,16 +60,20 @@ const closeIcon = '<svg class="size-4" viewBox="0 0 16 16" aria-hidden="true"><p
 export function renderBar(m, { interactive = true, reduced = false } = {}) {
   const a = m.art || {};
   const fx = m.particles && !reduced ? particles(m.particles.type, m.particles.colors, { seed: m.id }) : '';
-  const actions = codeChip(m, interactive) + countdown(m, interactive) + cta(m, 'inline-flex items-center rounded-full px-4 py-1.5 text-sm');
-  return `<div part="bar" role="region" aria-label="${esc(m.labels.region)}: ${esc(m.title)}" class="@container relative isolate overflow-hidden bg-(--sb-bg) text-(--sb-fg)" style="${vars(m.colors)}">${fx}<div class="mx-auto flex min-h-14 max-w-[var(--sale-bar-max-width,80rem)] items-stretch gap-x-3 pr-1.5 pl-3 @3xl:gap-x-5 @3xl:pl-2">${
+  // Vždy nejvýš dva řádky. Široká lišta má kód, odpočet a tlačítko vpravo (podle místa),
+  // úzká jen nadpis a pod ním kód nebo text a odkazem je celá plocha.
+  const actions = codeChip(m, interactive, undefined, '@max-3xl:hidden') + countdown(m, interactive, '@max-6xl:hidden') + cta(m, 'inline-flex items-center rounded-full px-4 py-1.5 text-sm');
+  const second = (m.code ? codeChip(m, interactive, 'gap-1 px-1.5 py-[0.2rem] text-[0.75rem]', 'relative shrink-0 @3xl:hidden') : '') +
+    (m.text ? `<span class="min-w-0 truncate${m.code ? ' @max-2xl:hidden' : ''}">${esc(m.text)}</span>` : '');
+  return `<div part="bar" role="region" aria-label="${esc(m.labels.region)}: ${esc(m.title)}" class="@container relative isolate overflow-hidden bg-(--sb-bg) text-(--sb-fg)" style="${vars(m.colors)}">${fx}${tapArea(m, '@2xl:hidden')}<div class="mx-auto flex min-h-14 max-w-[var(--sale-bar-max-width,80rem)] items-stretch gap-x-3 pr-1.5 pl-3 @3xl:gap-x-5 @3xl:pl-2">${
     art(a.left, 'hidden shrink-0 self-end @3xl:block', reduced)
-  }${art(a.icon, 'size-9 shrink-0 self-center @3xl:hidden', reduced)}<div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2 py-2.5"><p class="m-0 flex min-w-0 flex-[1_1_14rem] flex-wrap items-baseline gap-x-[0.3em] text-[0.9375rem] leading-snug text-pretty"><span><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
-    m.text ? ` <span class="basis-full text-[0.8125rem] text-(--sb-muted) @2xl:basis-auto @2xl:text-[length:inherit]">${esc(m.text)}</span>` : ''
-  }</p>${actions ? `<div class="flex flex-wrap items-center gap-x-4 gap-y-2">${actions}</div>` : ''}</div>${
+  }${art(a.icon, 'size-9 shrink-0 self-center @3xl:hidden', reduced)}<div class="flex min-w-0 flex-1 items-center gap-x-5 py-2.5"><p class="m-0 flex min-w-0 flex-1 flex-wrap items-baseline gap-x-[0.3em] text-[0.9375rem] leading-snug"><span class="max-w-full truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
+    second ? ` <span class="flex min-w-0 max-w-full basis-full items-center gap-x-2 text-[0.8125rem] text-(--sb-muted) @2xl:basis-auto @2xl:text-[length:inherit]">${second}</span>` : ''
+  }</p>${actions ? `<div class="flex shrink-0 items-center gap-x-4 @max-2xl:hidden">${actions}</div>` : ''}</div>${
     art(a.right, 'hidden shrink-0 self-start @5xl:block', reduced)
   }${
     interactive && m.dismissible
-      ? `<button type="button" data-close aria-label="${esc(m.labels.close)}" class="grid size-9 shrink-0 cursor-pointer place-items-center self-center rounded-full text-current/70 transition-colors hover:bg-current/10 hover:text-current ${FOCUS}">${closeIcon}</button>`
+      ? `<button type="button" data-close aria-label="${esc(m.labels.close)}" class="relative grid size-9 shrink-0 cursor-pointer place-items-center self-center rounded-full text-current/70 transition-colors hover:bg-current/10 hover:text-current ${FOCUS}">${closeIcon}</button>`
       : ''
   }</div></div>`;
 }
@@ -105,22 +106,25 @@ const iconSvg = (m, cls, reduced) => art(m.art?.icon, cls, reduced);
 // Tenký proužek: jeden řádek textu uprostřed, bez kreseb.
 export function renderStrip(m, { interactive = true } = {}) {
   const close = interactive && m.dismissible;
-  const link = m.href
-    ? ` <a href="${esc(safeHref(m.href))}" data-cta class="font-semibold whitespace-nowrap text-current underline decoration-current/50 underline-offset-[0.2em] transition-colors hover:decoration-current ${FOCUS}">${esc(m.cta)}</a>`
-    : '';
+  const text = m.text ? `<span class="min-w-0 truncate text-(--sb-muted)${m.code ? ' @max-2xl:hidden' : ''}">${esc(m.text)}</span>` : '';
   const code = m.code
-    ? ` <span class="whitespace-nowrap">${esc(m.labels.code)} ${
+    ? `<span class="relative shrink-0 whitespace-nowrap">${esc(m.labels.code)} ${
       interactive
         ? `<button type="button" data-copy="${esc(m.code)}" class="cursor-copy rounded-sm border border-dashed border-current/50 px-1 font-bold tracking-wider transition-colors hover:border-current hover:bg-current/10 ${FOCUS}"><span data-code-label>${esc(m.code)}</span></button>`
         : `<span class="rounded-sm border border-dashed border-current/50 px-1 font-bold tracking-wider select-all">${esc(m.code)}</span>`
     }</span>`
     : '';
   const timer = m.showCountdown && interactive
-    ? ` <span class="whitespace-nowrap text-(--sb-muted)">${esc(m.countdownLabel)} <span data-countdown class="font-semibold text-(--sb-fg) tabular-nums">${esc(m.remainingText)}</span></span>`
+    ? `<span class="shrink-0 whitespace-nowrap text-(--sb-muted) @max-3xl:hidden">${esc(m.countdownLabel)} <span data-countdown class="font-semibold text-(--sb-fg) tabular-nums">${esc(m.remainingText)}</span></span>`
     : '';
-  return `<div ${region(m, 'strip', 'relative bg-(--sb-bg) text-(--sb-fg)')}><p class="m-0 mx-auto flex max-w-[var(--sale-bar-max-width,80rem)] flex-wrap items-baseline justify-center gap-x-[0.3em] px-10 py-2 text-center text-[0.8125rem] leading-snug text-pretty"><span><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
-    m.text ? ` <span class="text-(--sb-muted)">${esc(m.text)}</span>` : ''
-  }${code || timer || link ? ` <span>${code}${timer}${link}</span>` : ''}</p>${close ? closeBtn(m, 'absolute top-1/2 right-1.5 size-7 -translate-y-1/2 text-current/70 hover:bg-current/10 hover:text-current') : ''}</div>`;
+  const link = m.href
+    ? `<a href="${esc(safeHref(m.href))}" data-cta class="shrink-0 font-semibold whitespace-nowrap text-current underline decoration-current/50 underline-offset-[0.2em] transition-colors hover:decoration-current @max-2xl:hidden ${FOCUS}">${esc(m.cta)}</a>`
+    : '';
+  // Nejvýš dva řádky: nadpis, pod ním zbytek. Když se nevejde, zkrátí se text, ne kód ani odkaz.
+  const second = [text, code, timer, link].filter(Boolean).join(' ');
+  return `<div ${region(m, 'strip', '@container relative bg-(--sb-bg) text-(--sb-fg)')}>${tapArea(m, '@2xl:hidden')}<p class="m-0 mx-auto flex max-w-[var(--sale-bar-max-width,80rem)] flex-wrap items-baseline justify-center gap-x-[0.3em] px-10 py-2 text-center text-[0.8125rem] leading-snug"><span class="max-w-full truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
+    second ? ` <span class="flex min-w-0 max-w-full items-baseline justify-center gap-x-[0.3em] @max-2xl:basis-full">${second}</span>` : ''
+  }</p>${close ? closeBtn(m, 'absolute top-1/2 right-1.5 size-7 -translate-y-1/2 text-current/70 hover:bg-current/10 hover:text-current') : ''}</div>`;
 }
 
 // Běžící text: zpráva se opakuje a pomalu jede zprava doleva. Najetím myší se zastaví.
@@ -140,10 +144,10 @@ export function renderTicker(m, { interactive = true, reduced = false } = {}) {
   const track = reduced
     ? `<div class="flex justify-center">${group(false)}</div>`
     : `<div data-track class="flex w-max animate-[sale-bar-marquee_var(--sb-dur)_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:animate-none">${group(false)}${group(true)}</div>`;
-  const actions = ctaCompact(m, { box: 'size-8 text-[0.8125rem] @md:size-auto @md:px-3.5 @md:py-1', label: '@max-md:sr-only', icon: '@md:hidden' }) +
-    (interactive && m.dismissible ? closeBtn(m, 'size-8 text-current/70 hover:bg-current/10 hover:text-current') : '');
-  return `<div ${region(m, 'ticker', '@container group relative flex min-h-10 items-stretch overflow-hidden bg-(--sb-bg) text-[0.8125rem] leading-none text-(--sb-fg)', `;--sb-dur:${dur}s`)}><style>@keyframes sale-bar-marquee{to{translate:-50% 0}}</style><div class="flex w-0 min-w-0 flex-1 items-center overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_2.5rem,#000_calc(100%-2.5rem),transparent)]">${track}</div>${
-    actions ? `<div class="flex shrink-0 items-center gap-1 pr-1.5 pl-2">${actions}</div>` : ''
+  const actions = cta(m, 'inline-flex items-center rounded-full px-3.5 py-1 @max-md:hidden') +
+    (interactive && m.dismissible ? closeBtn(m, 'relative z-[2] size-8 text-current/70 hover:bg-current/10 hover:text-current') : '');
+  return `<div ${region(m, 'ticker', '@container group relative flex min-h-10 items-stretch overflow-hidden bg-(--sb-bg) text-[0.8125rem] leading-none text-(--sb-fg)', `;--sb-dur:${dur}s`)}><style>@keyframes sale-bar-marquee{to{translate:-50% 0}}</style>${tapArea(m, 'z-[1] @md:hidden')}<div class="flex w-0 min-w-0 flex-1 items-center overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_2.5rem,#000_calc(100%-2.5rem),transparent)]">${track}</div>${
+    interactive && m.dismissible ? `<div class="flex shrink-0 items-center gap-1 pr-1.5 pl-2">${actions}</div>` : m.href ? `<div class="flex shrink-0 items-center gap-1 pr-1.5 pl-2 @max-md:hidden">${actions}</div>` : ''
   }</div>`;
 }
 
@@ -165,10 +169,10 @@ export function renderBanner(m, { interactive = true, reduced = false } = {}) {
 
 // Plovoucí pilulka: ikona, název s textem, tlačítko. Drží se dole uprostřed.
 export function renderPill(m, { interactive = true, reduced = false } = {}) {
-  return `<div ${region(m, 'pill', 'flex max-w-full items-center gap-3 rounded-full bg-(--sb-bg) py-1.5 pr-1.5 pl-1.5 text-(--sb-fg) shadow-[0_14px_40px_-14px_rgb(0_0_0/0.55)] transition-[opacity,translate] duration-300 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none')}><span class="grid size-11 shrink-0 place-items-center rounded-full bg-(--sb-scene)">${iconSvg(m, 'size-9', reduced)}</span><p class="m-0 min-w-0 flex-1 pr-1 text-sm leading-tight"><span class="block truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
+  return `<div ${region(m, 'pill', 'relative flex max-w-full items-center gap-3 rounded-full bg-(--sb-bg) py-1.5 pr-1.5 pl-1.5 text-(--sb-fg) shadow-[0_14px_40px_-14px_rgb(0_0_0/0.55)] transition-[opacity,translate] duration-300 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none')}>${tapArea(m, 'sm:hidden')}<span class="grid size-11 shrink-0 place-items-center rounded-full bg-(--sb-scene)">${iconSvg(m, 'size-9', reduced)}</span><p class="m-0 min-w-0 flex-1 pr-1 text-sm leading-tight"><span class="block truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
     m.text ? `<span class="block truncate text-[0.8125rem] text-(--sb-muted)">${esc(m.text)}</span>` : ''
-  }</p>${ctaCompact(m, { box: 'size-9 text-[0.8125rem] sm:size-auto sm:px-4 sm:py-2', label: 'max-sm:sr-only', icon: 'sm:hidden' })}${
-    interactive && m.dismissible ? closeBtn(m, 'size-8 text-current/70 hover:bg-current/10 hover:text-current') : ''
+  }</p>${cta(m, 'inline-flex shrink-0 items-center rounded-full px-4 py-2 text-[0.8125rem] max-sm:hidden')}${
+    interactive && m.dismissible ? closeBtn(m, 'relative size-8 text-current/70 hover:bg-current/10 hover:text-current') : ''
   }</div>`;
 }
 

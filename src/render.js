@@ -60,16 +60,15 @@ const closeIcon = '<svg class="size-4" viewBox="0 0 16 16" aria-hidden="true"><p
 export function renderBar(m, { interactive = true, reduced = false } = {}) {
   const a = m.art || {};
   const fx = m.particles && !reduced ? particles(m.particles.type, m.particles.colors, { seed: m.id }) : '';
-  // Vždy nejvýš dva řádky. Široká lišta má kód, odpočet a tlačítko vpravo (podle místa),
-  // úzká jen nadpis a pod ním kód nebo text a odkazem je celá plocha.
+  // Vždy nejvýš dva řádky. Široká lišta má kód, odpočet a tlačítko vpravo (podle místa).
+  // Úzká má nahoře nadpis a vedle něj kód, pokud se vejde, pod tím text. Když se kód
+  // k nadpisu nevejde, spadne na druhý řádek a text se schová: odstavec má výšku dvou řádků.
   const actions = codeChip(m, interactive, undefined, '@max-3xl:hidden') + countdown(m, interactive, '@max-6xl:hidden') + cta(m, 'inline-flex items-center rounded-full px-4 py-1.5 text-sm');
-  const second = (m.code ? codeChip(m, interactive, 'gap-1 px-1.5 py-[0.2rem] text-[0.75rem]', 'relative shrink-0 @3xl:hidden') : '') +
-    (m.text ? `<span class="min-w-0 truncate${m.code ? ' @max-2xl:hidden' : ''}">${esc(m.text)}</span>` : '');
+  const code = m.code ? ` ${codeChip(m, interactive, 'gap-1 px-1.5 py-[0.2rem] text-[0.75rem]', 'relative shrink-0 @3xl:hidden')}` : '';
+  const text = m.text ? ` <span class="max-w-full basis-full truncate text-[0.8125rem] text-(--sb-muted) @2xl:basis-auto @2xl:text-[length:inherit]">${esc(m.text)}</span>` : '';
   return `<div part="bar" role="region" aria-label="${esc(m.labels.region)}: ${esc(m.title)}" class="@container relative isolate overflow-hidden bg-(--sb-bg) text-(--sb-fg)" style="${vars(m.colors)}">${fx}${tapArea(m, '@2xl:hidden')}<div class="mx-auto flex min-h-14 max-w-[var(--sale-bar-max-width,80rem)] items-stretch gap-x-3 pr-1.5 pl-3 @3xl:gap-x-5 @3xl:pl-2">${
     art(a.left, 'hidden shrink-0 self-end @3xl:block', reduced)
-  }${art(a.icon, 'size-9 shrink-0 self-center @3xl:hidden', reduced)}<div class="flex min-w-0 flex-1 items-center gap-x-5 py-2.5"><p class="m-0 flex min-w-0 flex-1 flex-wrap items-baseline gap-x-[0.3em] text-[0.9375rem] leading-snug"><span class="max-w-full truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
-    second ? ` <span class="flex min-w-0 max-w-full basis-full items-center gap-x-2 text-[0.8125rem] text-(--sb-muted) @2xl:basis-auto @2xl:text-[length:inherit]">${second}</span>` : ''
-  }</p>${actions ? `<div class="flex shrink-0 items-center gap-x-4 @max-2xl:hidden">${actions}</div>` : ''}</div>${
+  }${art(a.icon, 'size-9 shrink-0 self-center @3xl:hidden', reduced)}<div class="flex min-w-0 flex-1 items-center gap-x-5 py-2.5"><p class="m-0 flex max-h-[2.75rem] min-w-0 flex-1 flex-wrap items-center gap-x-2 overflow-hidden text-[0.9375rem] leading-[1.375rem] @2xl:gap-x-[0.3em]"><span class="max-w-full truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${code}${text}</p>${actions ? `<div class="flex shrink-0 items-center gap-x-4 @max-2xl:hidden">${actions}</div>` : ''}</div>${
     art(a.right, 'hidden shrink-0 self-start @5xl:block', reduced)
   }${
     interactive && m.dismissible
@@ -106,12 +105,12 @@ const iconSvg = (m, cls, reduced) => art(m.art?.icon, cls, reduced);
 // Tenký proužek: jeden řádek textu uprostřed, bez kreseb.
 export function renderStrip(m, { interactive = true } = {}) {
   const close = interactive && m.dismissible;
-  const text = m.text ? `<span class="min-w-0 truncate text-(--sb-muted)${m.code ? ' @max-2xl:hidden' : ''}">${esc(m.text)}</span>` : '';
-  const code = m.code
-    ? `<span class="relative shrink-0 whitespace-nowrap">${esc(m.labels.code)} ${
+  const text = m.text ? `<span class="min-w-0 truncate text-(--sb-muted)">${esc(m.text)}</span>` : '';
+  const code = (cls) => m.code
+    ? `<span class="relative shrink-0 whitespace-nowrap ${cls}">${esc(m.labels.code)} ${
       interactive
-        ? `<button type="button" data-copy="${esc(m.code)}" class="cursor-copy rounded-sm border border-dashed border-current/50 px-1 font-bold tracking-wider transition-colors hover:border-current hover:bg-current/10 ${FOCUS}"><span data-code-label>${esc(m.code)}</span></button>`
-        : `<span class="rounded-sm border border-dashed border-current/50 px-1 font-bold tracking-wider select-all">${esc(m.code)}</span>`
+        ? `<button type="button" data-copy="${esc(m.code)}" class="cursor-copy rounded-sm border border-dashed border-current/50 px-1 leading-[1.125rem] font-bold tracking-wider transition-colors hover:border-current hover:bg-current/10 ${FOCUS}"><span data-code-label>${esc(m.code)}</span></button>`
+        : `<span class="rounded-sm border border-dashed border-current/50 px-1 leading-[1.125rem] font-bold tracking-wider select-all">${esc(m.code)}</span>`
     }</span>`
     : '';
   const timer = m.showCountdown && interactive
@@ -121,9 +120,12 @@ export function renderStrip(m, { interactive = true } = {}) {
     ? `<a href="${esc(safeHref(m.href))}" data-cta class="shrink-0 font-semibold whitespace-nowrap text-current underline decoration-current/50 underline-offset-[0.2em] transition-colors hover:decoration-current @max-2xl:hidden ${FOCUS}">${esc(m.cta)}</a>`
     : '';
   // Nejvýš dva řádky: nadpis, pod ním zbytek. Když se nevejde, zkrátí se text, ne kód ani odkaz.
-  const second = [text, code, timer, link].filter(Boolean).join(' ');
-  return `<div ${region(m, 'strip', '@container relative bg-(--sb-bg) text-(--sb-fg)')}>${tapArea(m, '@2xl:hidden')}<p class="m-0 mx-auto flex max-w-[var(--sale-bar-max-width,80rem)] flex-wrap items-baseline justify-center gap-x-[0.3em] px-10 py-2 text-center text-[0.8125rem] leading-snug"><span class="max-w-full truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
-    second ? ` <span class="flex min-w-0 max-w-full items-baseline justify-center gap-x-[0.3em] @max-2xl:basis-full">${second}</span>` : ''
+  // Na mobilu je kód vedle nadpisu, pokud se vejde; jinak spadne pod něj a text se schová.
+  const second = [text, code('@max-2xl:hidden'), timer, link].filter(Boolean).join(' ');
+  return `<div ${region(m, 'strip', '@container relative bg-(--sb-bg) py-2 text-(--sb-fg)')}>${tapArea(m, '@2xl:hidden')}<p class="m-0 mx-auto flex max-h-[2.5rem] max-w-[var(--sale-bar-max-width,80rem)] flex-wrap items-center justify-center gap-x-2 overflow-hidden px-10 text-center text-[0.8125rem] leading-[1.25rem] @2xl:gap-x-[0.3em]"><span class="max-w-full truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${
+    m.code ? ` ${code('@2xl:hidden')}` : ''
+  }${
+    second ? ` <span class="flex min-w-0 max-w-full items-center justify-center gap-x-[0.3em] @max-2xl:basis-full">${second}</span>` : ''
   }</p>${close ? closeBtn(m, 'absolute top-1/2 right-1.5 size-7 -translate-y-1/2 text-current/70 hover:bg-current/10 hover:text-current') : ''}</div>`;
 }
 

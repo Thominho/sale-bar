@@ -16,9 +16,9 @@ function vars(c) {
   ].map(([k, v]) => `--sb-${k}:${v}`).join(';');
 }
 
-function art(part, cls, reduced) {
+function art(part, cls, reduced, attrs = '') {
   if (!part || !part.svg) return '';
-  return `<svg class="${cls}" viewBox="0 0 ${part.w} ${part.h}" width="${part.w}" height="${part.h}" aria-hidden="true" focusable="false">${
+  return `<svg${attrs ? ` ${attrs}` : ''} class="${cls}" viewBox="0 0 ${part.w} ${part.h}" width="${part.w}" height="${part.h}" aria-hidden="true" focusable="false">${
     reduced ? stripMotion(part.svg) : part.svg
   }</svg>`;
 }
@@ -63,12 +63,13 @@ export function renderBar(m, { interactive = true, reduced = false } = {}) {
   // Vždy nejvýš dva řádky. Široká lišta má kód, odpočet a tlačítko vpravo (podle místa).
   // Úzká má nahoře nadpis a vedle něj kód, pokud se vejde, pod tím text. Když se kód
   // k nadpisu nevejde, spadne na druhý řádek a text se schová: odstavec má výšku dvou řádků.
+  // Než k tomu dojde, ustoupí křížek a pak obrázek vlevo (_fit v element.js).
   const actions = codeChip(m, interactive, undefined, '@max-3xl:hidden') + countdown(m, interactive, '@max-6xl:hidden') + cta(m, 'inline-flex items-center rounded-full px-4 py-1.5 text-sm');
   const code = m.code ? ` ${codeChip(m, interactive, 'gap-1 px-1.5 py-[0.2rem] text-[0.75rem]', 'relative shrink-0 @3xl:hidden')}` : '';
   const text = m.text ? ` <span class="max-w-full basis-full truncate text-[0.8125rem] text-(--sb-muted) @2xl:basis-auto @2xl:text-[length:inherit]">${esc(m.text)}</span>` : '';
   return `<div part="bar" role="region" aria-label="${esc(m.labels.region)}: ${esc(m.title)}" class="@container relative isolate overflow-hidden bg-(--sb-bg) text-(--sb-fg)" style="${vars(m.colors)}">${fx}${tapArea(m, '@2xl:hidden')}<div class="mx-auto flex min-h-14 max-w-[var(--sale-bar-max-width,80rem)] items-stretch gap-x-3 pr-1.5 pl-3 @3xl:gap-x-5 @3xl:pl-2">${
     art(a.left, 'hidden shrink-0 self-end @3xl:block', reduced)
-  }${art(a.icon, 'size-9 shrink-0 self-center @3xl:hidden', reduced)}<div class="flex min-w-0 flex-1 items-center gap-x-5 py-2.5"><p class="m-0 flex max-h-[2.75rem] min-w-0 flex-1 flex-wrap items-center gap-x-2 overflow-hidden text-[0.9375rem] leading-[1.375rem] @2xl:gap-x-[0.3em]"><span class="max-w-full truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${code}${text}</p>${actions ? `<div class="flex shrink-0 items-center gap-x-4 @max-2xl:hidden">${actions}</div>` : ''}</div>${
+  }${art(a.icon, 'size-9 shrink-0 self-center @3xl:hidden', reduced, 'data-icon')}<div class="flex min-w-0 flex-1 items-center gap-x-5 py-2.5"><p class="m-0 flex max-h-[2.75rem] min-w-0 flex-1 flex-wrap items-center gap-x-2 overflow-hidden text-[0.9375rem] leading-[1.375rem] @2xl:gap-x-[0.3em]"><span class="max-w-full truncate"><strong class="font-bold ${m.titleClass}">${esc(m.title)}</strong>${badge(m)}</span>${code}${text}</p>${actions ? `<div class="flex shrink-0 items-center gap-x-4 @max-2xl:hidden">${actions}</div>` : ''}</div>${
     art(a.right, 'hidden shrink-0 self-start @5xl:block', reduced)
   }${
     interactive && m.dismissible

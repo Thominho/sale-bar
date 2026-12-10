@@ -14,12 +14,13 @@
 :host([hidden]) {
   display: none !important;
 }
-/* Když se obsah nevejde, ustoupí křížek (měří to komponenta, viz _fit v element.js).
-   Proužek pak nepotřebuje místo pro křížek ani po stranách textu. */
-[data-tight] [data-close] {
+/* Když se obsah nevejde, ustoupí křížek a případně i obrázek vlevo (měří to komponenta,
+   viz _fit v element.js). Proužek pak nepotřebuje místo pro křížek ani po stranách textu. */
+[data-tight~="close"] [data-close],
+[data-tight~="icon"] [data-icon] {
   display: none;
 }
-[part="strip"][data-tight] > p {
+[part="strip"][data-tight~="close"] > p {
   padding-inline: 0.75rem;
 }
 :host([position="top"]) {

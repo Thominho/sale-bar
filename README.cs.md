@@ -29,7 +29,7 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 - **Uvnitř je Tailwind CSS.** Každou lištu lze vyexportovat i jako čisté HTML s třídami Tailwind CSS v4 pro weby, které Tailwind používají.
 - **Všechno, co akce potřebuje:** štítek se slevou, slevový kód, který se kliknutím zkopíruje, odpočet v posledních dnech, zavírání, které si lišta pamatuje.
 - **Šest podob:** lišta přes celou šířku, tenký textový proužek, běžící text, velký banner do stránky, plovoucí karta a plovoucí pilulka.
-- **Na mobilu nezabere moc místa.** Lišta i proužek mají vždy nejvýš dva řádky: nadpis, vedle něj kód, pokud se vejde, a pod tím text. Na telefonu se tlačítko schová a odkazem je celá lišta. Když se obsah ani tak nevejde, ustoupí křížek, takže i úzký telefon ukáže kód i text.
+- **Na mobilu nezabere moc místa.** Lišta i proužek mají vždy nejvýš dva řádky: nadpis, vedle něj kód, pokud se vejde, a pod tím text. Na telefonu se tlačítko schová a odkazem je celá lišta. Když se obsah ani tak nevejde, ustoupí křížek, a když to nestačí, i obrázek vlevo, takže kód i text ukáže i úzký telefon nebo zvětšené písmo.
 - Česky i anglicky, respektuje `prefers-reduced-motion`, ovladatelná klávesnicí, bez závislostí. Zhruba 20 kB po kompresi gzip. Kresby se stahují jen pro akci, která se zrovna ukazuje, další 1–2 kB.
 
 ## Rychlý start
@@ -37,7 +37,7 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 Jednou přidejte skript a lištu vložte tam, kde se má zobrazit, obvykle hned za `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.2/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.3/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/akce"></sale-bar>
 ```
@@ -53,7 +53,7 @@ Jen jedna akce s vlastní nabídkou:
 Jako ES modul:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.2/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.3/dist/sale-bar.esm.js';
 ```
 
 Všechny možnosti si vyzkoušíte v [konfigurátoru na demo stránce](https://thominho.github.io/sale-bar/#configure).

@@ -190,19 +190,27 @@ export class SaleBarElement extends HTMLElement {
     track.style.setProperty('--sb-dur', `${Math.max(20, Math.round(a.offsetWidth / 45))}s`);
   }
 
-  // Když se obsah lišty nebo proužku nevejde, ustoupí křížek. Na úzkém telefonu se pak kód
-  // vejde vedle nadpisu a text pod ním zůstane vidět. Když schování křížku nepomůže, křížek zůstane.
+  // Když se obsah lišty nebo proužku nevejde, ustoupí křížek, a když ani to nestačí, také
+  // obrázek vlevo. Na úzkém telefonu nebo se zvětšeným písmem se pak kód vejde vedle nadpisu
+  // a text pod ním zůstane vidět. Co nepomůže, zůstane na místě.
   _fit() {
     const box = this.shadowRoot.firstElementChild;
     const part = box?.getAttribute('part');
     if (part !== 'bar' && part !== 'strip') return;
     const p = box.querySelector('p');
-    if (!p || !box.querySelector('[data-close]')) return;
+    const steps = ['close', 'icon'].filter((s) => box.querySelector(`[data-${s}]`));
+    if (!p || !steps.length) return;
     box.removeAttribute('data-tight');
-    const missing = this._missing(p);
-    if (!missing) return;
-    box.setAttribute('data-tight', '');
-    if (this._missing(p) >= missing) box.removeAttribute('data-tight');
+    let missing = this._missing(p);
+    let keep = '';
+    for (let i = 1; missing && i <= steps.length; i++) {
+      const hide = steps.slice(0, i).join(' ');
+      box.setAttribute('data-tight', hide);
+      const now = this._missing(p);
+      if (now < missing) [missing, keep] = [now, hide];
+    }
+    if (keep) box.setAttribute('data-tight', keep);
+    else box.removeAttribute('data-tight');
   }
 
   // Kolik se nevejde: schovaný řádek váží nejvíc, k tomu pixely zkrácených textů,

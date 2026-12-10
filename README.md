@@ -29,7 +29,7 @@ One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day an
 - **Tailwind CSS inside.** Every bar can also be exported as plain HTML with Tailwind CSS v4 classes for sites that use Tailwind.
 - **Everything a sale needs:** discount badge, coupon code that copies on click, countdown for the last days, a close button that remembers.
 - **Six looks:** a full-width bar, a thin text strip, a scrolling ticker, a big banner for your page, a floating card and a floating pill.
-- **Short on phones.** The bar and the strip never take more than two lines: the title with the code next to it when it fits, and the text below. On a phone the button is hidden and the whole bar is the link. When the content still doesn't fit, the close button gives way, so a narrow phone shows the code and the text too.
+- **Short on phones.** The bar and the strip never take more than two lines: the title with the code next to it when it fits, and the text below. On a phone the button is hidden and the whole bar is the link. When the content still doesn't fit, the close button gives way, and if that's not enough, the picture on the left too, so a narrow phone or enlarged text still shows the code and the text.
 - Czech and English texts, respects `prefers-reduced-motion`, keyboard friendly, no dependencies. About 20 kB gzipped. The art is loaded only for the event that is shown, 1–2 kB more.
 
 ## Quick start
@@ -37,7 +37,7 @@ One tag shows the right bar for Black Friday, Christmas, Easter, Mother's Day an
 Add the script once and place the bar where it should appear, usually right after `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.2/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.3/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/sale"></sale-bar>
 ```
@@ -53,7 +53,7 @@ Only one event, with your own offer:
 As an ES module:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.2/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.3/dist/sale-bar.esm.js';
 ```
 
 Try every option in the [configurator on the demo page](https://thominho.github.io/sale-bar/#configure).

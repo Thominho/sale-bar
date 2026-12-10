@@ -3,7 +3,7 @@
   const SB = window.SaleBar;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const CDN = 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.2/dist/sale-bar.js';
+  const CDN = 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.3/dist/sale-bar.js';
 
   const T = {
     en: {

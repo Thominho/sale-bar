@@ -47,14 +47,22 @@ export class SaleBarElement extends HTMLElement {
   connectedCallback() {
     this.update();
     if (typeof ResizeObserver !== 'undefined') {
-      this._ro ??= new ResizeObserver(() => { if (this._model?.variant === 'ticker') this._measureTicker(); });
+      this._ro ??= new ResizeObserver(() => {
+        if (this._model?.variant === 'ticker') this._measureTicker();
+        else this._fitLater();
+      });
       this._ro.observe(this);
     }
+    // Písmo webu se může načíst až po liště a texty pak mají jinou šířku.
+    this._onFonts ??= () => this._fitLater();
+    document.fonts?.addEventListener?.('loadingdone', this._onFonts);
   }
 
   disconnectedCallback() {
     clearTimeout(this._timer);
+    cancelAnimationFrame(this._fitFrame);
     this._ro?.disconnect();
+    document.fonts?.removeEventListener?.('loadingdone', this._onFonts);
   }
 
   attributeChangedCallback() {
@@ -152,12 +160,14 @@ export class SaleBarElement extends HTMLElement {
     const reduced = reducedMotion();
     const key = JSON.stringify([m.id, m.lang, m.variant, m.title, m.text, m.cta, m.href, m.code, m.discount, m.showCountdown, m.dismissible, !!m.particles, reduced, m.colors]) +
       (m.art?.left?.svg?.length || 0);
-    if (key !== this._key) {
+    const fresh = key !== this._key;
+    if (fresh) {
       this._key = key;
       this.shadowRoot.innerHTML = render(m, { reduced });
       if (m.variant === 'ticker') this._measureTicker();
     }
     this.hidden = false;
+    if (fresh) this._fit();
     this.setAttribute('data-event', m.id);
     if (this._shownId !== m.id) {
       this._shownId = m.id;
@@ -178,6 +188,38 @@ export class SaleBarElement extends HTMLElement {
       b.append(b.lastElementChild.cloneNode(true));
     }
     track.style.setProperty('--sb-dur', `${Math.max(20, Math.round(a.offsetWidth / 45))}s`);
+  }
+
+  // Když se obsah lišty nebo proužku nevejde, ustoupí křížek. Na úzkém telefonu se pak kód
+  // vejde vedle nadpisu a text pod ním zůstane vidět. Když schování křížku nepomůže, křížek zůstane.
+  _fit() {
+    const box = this.shadowRoot.firstElementChild;
+    const part = box?.getAttribute('part');
+    if (part !== 'bar' && part !== 'strip') return;
+    const p = box.querySelector('p');
+    if (!p || !box.querySelector('[data-close]')) return;
+    box.removeAttribute('data-tight');
+    const missing = this._missing(p);
+    if (!missing) return;
+    box.setAttribute('data-tight', '');
+    if (this._missing(p) >= missing) box.removeAttribute('data-tight');
+  }
+
+  // Kolik se nevejde: schovaný řádek váží nejvíc, k tomu pixely zkrácených textů,
+  // které jsou vidět celé (zkrácení textu na schovaném řádku nikdo nevidí).
+  _missing(p) {
+    const bottom = p.getBoundingClientRect().bottom + 1;
+    let px = p.scrollHeight > p.clientHeight + 1 ? 1e6 : 0;
+    for (const el of p.querySelectorAll('.truncate')) {
+      if (el.getBoundingClientRect().bottom <= bottom) px += Math.max(0, el.scrollWidth - el.clientWidth);
+    }
+    return px;
+  }
+
+  // Po změně šířky až v dalším snímku: změna výšky uvnitř ResizeObserveru by hlásila smyčku.
+  _fitLater() {
+    cancelAnimationFrame(this._fitFrame);
+    this._fitFrame = requestAnimationFrame(() => this._fit());
   }
 
   _tick(m) {

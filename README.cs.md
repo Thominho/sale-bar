@@ -29,7 +29,7 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 - **Uvnitř je Tailwind CSS.** Každou lištu lze vyexportovat i jako čisté HTML s třídami Tailwind CSS v4 pro weby, které Tailwind používají.
 - **Všechno, co akce potřebuje:** štítek se slevou, slevový kód, který se kliknutím zkopíruje, odpočet v posledních dnech, zavírání, které si lišta pamatuje.
 - **Šest podob:** lišta přes celou šířku, tenký textový proužek, běžící text, velký banner do stránky, plovoucí karta a plovoucí pilulka.
-- **Na mobilu nezabere moc místa.** Lišta i proužek mají vždy nejvýš dva řádky: nadpis, vedle něj kód, pokud se vejde, a pod tím text. Na telefonu se tlačítko schová a odkazem je celá lišta.
+- **Na mobilu nezabere moc místa.** Lišta i proužek mají vždy nejvýš dva řádky: nadpis, vedle něj kód, pokud se vejde, a pod tím text. Na telefonu se tlačítko schová a odkazem je celá lišta. Když se obsah ani tak nevejde, ustoupí křížek, takže i úzký telefon ukáže kód i text.
 - Česky i anglicky, respektuje `prefers-reduced-motion`, ovladatelná klávesnicí, bez závislostí. Zhruba 20 kB po kompresi gzip. Kresby se stahují jen pro akci, která se zrovna ukazuje, další 1–2 kB.
 
 ## Rychlý start
@@ -37,7 +37,7 @@ Jedna značka ukáže správnou lištu na Black Friday, Vánoce, Velikonoce, Den
 Jednou přidejte skript a lištu vložte tam, kde se má zobrazit, obvykle hned za `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.1/dist/sale-bar.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.2/dist/sale-bar.js" defer></script>
 
 <sale-bar event="auto" href="/akce"></sale-bar>
 ```
@@ -53,7 +53,7 @@ Jen jedna akce s vlastní nabídkou:
 Jako ES modul:
 
 ```js
-import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.1/dist/sale-bar.esm.js';
+import SaleBar from 'https://cdn.jsdelivr.net/gh/Thominho/sale-bar@0.4.2/dist/sale-bar.esm.js';
 ```
 
 Všechny možnosti si vyzkoušíte v [konfigurátoru na demo stránce](https://thominho.github.io/sale-bar/#configure).
@@ -133,7 +133,7 @@ Data pro rok 2026. V režimu `auto` se akce označené *po zapnutí* zobrazí, j
 | `variant` | `bar`, `strip`, `ticker`, `banner`, `card` nebo `pill`, viz [Podoby](#podoby) | `bar` |
 | `position` | lišta, proužek, běžící text: `top` (přilepená nahoře) nebo `bottom` (pevně dole). Karta: `bottom-left`, `bottom-right` nebo `inline`. Pilulka: `top`, `bottom-left`, `bottom-right` nebo `inline`. | v toku stránky, karta vlevo dole, pilulka dole uprostřed |
 | `lang` | `cs` nebo `en` | podle `<html lang>` |
-| `dismissible` | `false` skryje zavírací tlačítko | `true` |
+| `dismissible` | `false` skryje zavírací tlačítko. V liště a proužku ustoupí samo, když se obsah nevejde. | `true` |
 | `dismiss-key` | změnou hodnoty lištu znovu ukážete i těm, kdo ji zavřeli | |
 | `effects` | `off` vypne sníh, srdíčka a další efekty | zapnuto |
 | `date` | předstírá jiný den, pro testování | dnes |

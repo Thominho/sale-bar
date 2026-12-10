@@ -14,6 +14,14 @@
 :host([hidden]) {
   display: none !important;
 }
+/* Když se obsah nevejde, ustoupí křížek (měří to komponenta, viz _fit v element.js).
+   Proužek pak nepotřebuje místo pro křížek ani po stranách textu. */
+[data-tight] [data-close] {
+  display: none;
+}
+[part="strip"][data-tight] > p {
+  padding-inline: 0.75rem;
+}
 :host([position="top"]) {
   position: sticky;
   top: 0;
